@@ -14,32 +14,28 @@ try {
         Get-Content $EnvFile | Where-Object { $_ -match '^\s*([A-Z_]+)\s*=\s*(.+?)\s*$' } | ForEach-Object {
             [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2].Trim('"'), "Process") }
     }
-    if (-not $env:OPENAI_API_KEY) { throw "OPENAI_API_KEY is not set. Copy .env.example to .env and fill it in." }
+    if (-not $env:AZURE_OPENAI_API_KEY) { throw "AZURE_OPENAI_API_KEY is not set. Copy .env.example to .env and fill it in." }
 
-    # 2. Python environment (created on first run)
+    # 2. Python environment (Python 3.10+; created on first run, packages kept up to date)
     $Py = Join-Path $Code ".venv\Scripts\python.exe"
     if (-not (Test-Path $Py)) {
-        Write-Host "Creating the Python environment..."
-        python -m venv (Join-Path $Code ".venv")
-        & $Py -m pip install -q -r (Join-Path $Code "requirements.txt")
+        $Base = Join-Path $env:LOCALAPPDATA "Programs\Python\Python311\python.exe"
+        if (-not (Test-Path $Base)) { $Base = "python" }
+        Write-Host "Creating the Python environment with $Base ..."
+        & $Base -m venv (Join-Path $Code ".venv")
     }
+    & $Py -m pip install -q -r (Join-Path $Code "requirements.txt")
     Set-Location $Code
 
-    # 3. Does the generator model exist on this OpenAI account?
-    $Model = (Select-String -Path "configs\gen.yaml" -Pattern '^\s+model:\s*(\S+)' | Select-Object -First 1).Matches.Groups[1].Value
-    try {
-        Invoke-RestMethod -Uri "https://api.openai.com/v1/models/$Model" -Headers @{ Authorization = "Bearer $env:OPENAI_API_KEY" } | Out-Null
-        Write-Host "Generator model OK: $Model"
-    } catch { throw "OpenAI does not accept the model '$Model' with this key. Set models.generator.model in Code\configs\gen.yaml." }
+    # 3. Does the generator answer? (Azure gpt-5-mini, see Code\configs\gen.yaml)
+    & $Py -m data_gen.check_models generator
+    if ($LASTEXITCODE) { throw "The generator did not answer. Check the key in .env and models.generator in Code\configs\gen.yaml." }
 
-    # 4. Is the verifier running? If not, generate now and verify later.
+    # 4. Is the local verifier (Qwen) running? If not, generate now and verify later.
     $VerifyFlag = @()
-    $VerUrl = (Select-String -Path "configs\gen.yaml" -Pattern 'base_url:\s*(http\S+)' | Select-Object -First 1).Matches.Groups[1].Value
-    try {
-        Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 -Uri ($VerUrl.TrimEnd('/') + "/models") | Out-Null
-        Write-Host "Verifier reachable at $VerUrl"
-    } catch {
-        Write-Host "Verifier NOT reachable at $VerUrl. Generating without verification."
+    & $Py -m data_gen.check_models verifier
+    if ($LASTEXITCODE) {
+        Write-Host "Verifier not reachable. Generating without verification."
         Write-Host "Later, with the verifier running: python -m data_gen.generate --pilot --verify-only; python -m data_gen.build_rows --pilot"
         $VerifyFlag = @("--no-verify")
     }

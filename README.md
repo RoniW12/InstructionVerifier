@@ -33,18 +33,21 @@ python -m pytest -q
 For local runs, put keys in your environment or in `.env` (never commit them):
 
 ```powershell
-$env:OPENAI_API_KEY = "sk-..."          # generator
+$env:AZURE_OPENAI_API_KEY = "..."       # generator (Azure gpt-5-mini); or put it in .env
 $env:VERIFIER_API_KEY = "local"         # any string for llama.cpp
 ```
 
-Verifier: a different model family from the generator. `gen.yaml` points it at an OpenAI-compatible server on
-`http://localhost:8080/v1`, for example llama.cpp's `llama-server` running an open instruct model on your GPU.
-To use an API instead, change `models.verifier.base_url`, `model` and `api_key_env`.
+Models (`Code/configs/gen.yaml`):
+- Generator: `gpt-5-mini` on Azure AI Foundry (project TeachBack), key in `AZURE_OPENAI_API_KEY`.
+- Verifier: a local Qwen model on your PC, a different family. Serve it OpenAI-compatibly: llama.cpp `llama-server`
+  on port 8080 (the default here), or set `VERIFIER_BASE_URL` / `VERIFIER_MODEL` in `.env` for Ollama or LM Studio.
+- Check both: `python -m data_gen.check_models generator verifier` (from `Code/`).
+- The B1/B2 judge (later) is Gemini, a third family.
 
 ## Run the pilot on GitHub Actions
 
 1. Add the OpenAI key once as a repo secret: Settings > Secrets and variables > Actions > New repository secret,
-   name `OPENAI_API_KEY`. Never put the key in a file in the repo.
+   name `AZURE_OPENAI_API_KEY`. Never put the key in a file in the repo.
 2. `models.generator.model` in `Code/configs/gen.yaml` must be a model the key can use. The run checks this first.
 3. Actions tab > "TeachBack pilot" > Run workflow. It takes a few minutes: tests, 10 records, 10 doctor texts,
    50 patient texts. Outputs are committed back (`Data/pilot/doctor.jsonl`, `patient_unverified.jsonl`,

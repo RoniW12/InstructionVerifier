@@ -31,16 +31,18 @@ equivalence:
   tid_equals_q8h: true      # "three times a day" counts as "every 8 hours"
 
 models:
-  generator:
-    base_url: null          # null = api.openai.com
-    model: gpt-4o-mini      # placeholder; set the model you choose
-    api_key_env: OPENAI_API_KEY
-    temperature: 0.9
-  verifier:
-    base_url: http://localhost:8080/v1   # e.g. llama.cpp llama-server on your PC (OpenAI-compatible)
-    model: local-verifier
-    api_key_env: VERIFIER_API_KEY        # any string for llama.cpp
+  generator:                # Azure AI Foundry, project TeachBack (v1 API works with the OpenAI client)
+    base_url: https://teachback-resource.openai.azure.com/openai/v1/
+    model: gpt-5-mini       # the deployment name
+    api_key_env: AZURE_OPENAI_API_KEY
+    temperature: null       # GPT-5 models only accept the default temperature
+    reasoning_effort: low   # keeps cost down; minimal | low | medium | high
+  verifier:                 # local Qwen on your PC, a different family from the generator
+    base_url: http://localhost:8080/v1   # llama.cpp llama-server; Ollama: http://localhost:11434/v1, LM Studio: http://localhost:1234/v1
+    model: qwen-local       # llama.cpp ignores it; for Ollama / LM Studio use the exact model name
+    api_key_env: VERIFIER_API_KEY        # any string for a local server
     temperature: 0.0
+    # Override without editing this file: VERIFIER_BASE_URL and VERIFIER_MODEL in .env
   # The B1/B2 judge is configured later, in the baseline code. It must be a third family.
 
 pilot:

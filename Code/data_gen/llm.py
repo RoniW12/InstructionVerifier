@@ -17,7 +17,12 @@ from .common import DATA, append_jsonl
 
 class LLM:
     def __init__(self, role: str, cfg: dict, mock: bool = False, log_dir=None):
-        self.role, self.cfg, self.mock = role, cfg["models"][role], mock
+        self.role, self.cfg, self.mock = role, dict(cfg["models"][role]), mock
+        # Environment overrides, e.g. VERIFIER_BASE_URL=http://localhost:11434/v1 VERIFIER_MODEL=qwen3.6
+        for k in ("base_url", "model"):
+            v = os.environ.get(f"{role.upper()}_{k.upper()}")
+            if v:
+                self.cfg[k] = v
         self.log = (log_dir or DATA / "logs") / f"{role}.jsonl"
         self.usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
         self.client = None
@@ -44,10 +49,14 @@ class LLM:
         last = None
         for attempt in range(4):
             try:
-                r = self.client.chat.completions.create(
-                    model=self.cfg["model"], temperature=temperature,
-                    messages=[{"role": "user", "content": prompt}],
-                    response_format={"type": "json_object"})
+                kw = dict(model=self.cfg["model"], messages=[{"role": "user", "content": prompt}],
+                          response_format={"type": "json_object"})
+                # Reasoning models (GPT-5 family) reject a custom temperature: set temperature: null in gen.yaml.
+                if self.cfg.get("temperature") is not None and temperature is not None:
+                    kw["temperature"] = temperature
+                if self.cfg.get("reasoning_effort"):
+                    kw["reasoning_effort"] = self.cfg["reasoning_effort"]
+                r = self.client.chat.completions.create(**kw)
                 text = r.choices[0].message.content
                 usage = {"prompt_tokens": r.usage.prompt_tokens, "completion_tokens": r.usage.completion_tokens} if r.usage else {}
                 return parse_json(text), usage

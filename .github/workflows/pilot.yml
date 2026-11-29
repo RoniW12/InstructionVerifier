@@ -1,6 +1,6 @@
 # TeachBack pilot on GitHub Actions: 5 drugs, 10 records, 50 patient texts.
 # Start it from the Actions tab: "TeachBack pilot" > "Run workflow".
-# Needs one repo secret, OPENAI_API_KEY (Settings > Secrets and variables > Actions).
+# Needs one repo secret, AZURE_OPENAI_API_KEY (Settings > Secrets and variables > Actions).
 # The local verifier is not reachable from GitHub, so texts are generated unverified;
 # verify them later on a PC with the verifier running (see README).
 name: TeachBack pilot
@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -39,19 +39,14 @@ jobs:
       - name: Install
         run: pip install -q -r Code/requirements.txt
 
-      - name: Check the key and the generator model
+      - name: Check the generator (Azure gpt-5-mini)
+        working-directory: Code
         run: |
-          if [ -z "$OPENAI_API_KEY" ]; then
-            echo "::error::OPENAI_API_KEY secret is missing. Add it in Settings > Secrets and variables > Actions."
+          if [ -z "$AZURE_OPENAI_API_KEY" ]; then
+            echo "::error::AZURE_OPENAI_API_KEY secret is missing. Add it in Settings > Secrets and variables > Actions."
             exit 1
           fi
-          MODEL=$(python -c "import yaml; print(yaml.safe_load(open('Code/configs/gen.yaml'))['models']['generator']['model'])")
-          CODE=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $OPENAI_API_KEY" "https://api.openai.com/v1/models/$MODEL")
-          if [ "$CODE" != "200" ]; then
-            echo "::error::OpenAI does not accept the model '$MODEL' with this key (HTTP $CODE). Set models.generator.model in Code/configs/gen.yaml."
-            exit 1
-          fi
-          echo "Generator model OK: $MODEL"
+          python -m data_gen.check_models generator
 
       - name: Tests
         working-directory: Code
