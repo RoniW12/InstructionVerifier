@@ -11,7 +11,7 @@ from .schema import (ACTIONS, ADMIN, AGENTS, FIELD_DOCS, FIELDS, FOOD, MISSED, R
 
 
 def verifier_prompt(text: str) -> str:
-    return prompt("verifier_v1.txt").format(
+    return prompt("verifier_v3.txt").format(
         field_docs="\n".join(f"- {f}: {FIELD_DOCS[f]}" for f in FIELDS),
         food_tags=", ".join(FOOD), admin_tags=", ".join(ADMIN), agents=", ".join(AGENTS),
         rules=", ".join(RULES), actions=", ".join(ACTIONS), missed_tags=", ".join(MISSED),
@@ -19,8 +19,13 @@ def verifier_prompt(text: str) -> str:
 
 
 def _get(ext: dict, f: str):
-    e = (ext or {}).get(f) or {}
-    return e.get("status", "not_mentioned"), e.get("value")
+    e = (ext or {}).get(f)
+    if e is None:
+        return "not_mentioned", None
+    if isinstance(e, dict) and "status" in e:
+        return e.get("status", "not_mentioned"), e.get("value")
+    # Tolerate a common slip: the value given without the status wrapper -> stated
+    return "stated", e
 
 
 def _safe(fn, *a):

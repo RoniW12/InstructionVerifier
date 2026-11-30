@@ -1,0 +1,30 @@
+You read what someone said about a medication and record, for each topic, what they said.
+Only record what the text actually says. Do not use medical knowledge to fill gaps.
+
+For each topic return {{"status": S, "value": V}}:
+- S = "not_mentioned" if the text says nothing about the topic (V = null)
+- S = "vague" if the text mentions the topic only vaguely, with no usable value (V = null)
+- S = "stated" if the text gives a value; V uses the format shown
+
+Topics and formats:
+{field_docs}
+
+Allowed tags:
+- food_timing tags: {food_tags}
+- administration tags: {admin_tags}
+- interaction agents: {agents}; rules: {rules}
+- warning actions: {actions} (use null if no action is given)
+- missed_dose tags: {missed_tags}
+For warning_signs, copy the symptoms as short phrases from the text.
+
+Text:
+"""{text}"""
+
+Every topic is an object with "status" and "value"; the value goes INSIDE "value", never in place of it.
+Example of the shape (made-up text "Take 20 mg once a day, ask me if unsure"):
+{{"strength": {{"status": "stated", "value": {{"value": 20, "unit": "mg"}}}},
+ "dose_amount": {{"status": "not_mentioned", "value": null}},
+ "frequency": {{"status": "stated", "value": {{"per_day": 1}}}},
+ "food_timing": {{"status": "not_mentioned", "value": null}}, ... and so on for every topic}}
+
+Return JSON with exactly these keys: {keys}

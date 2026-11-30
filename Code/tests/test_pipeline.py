@@ -112,3 +112,16 @@ def test_prompts_fill():
     assert "Do not mention" in p and "{" not in p.split("Return JSON")[0]
     say, avoid = patient_lines(s, r)
     assert len(say) + len(avoid) == len(FIELDS)
+
+
+def test_symptom_paraphrases():
+    from data_gen.schema import symptom_match as m
+    assert m("very sleepy", "unusual sleepiness") and m("suicidal thoughts", "thoughts about suicide")
+    assert m("strange muscle pain", "unusual muscle pain") and m("rash", "skin rash")
+    assert not m("chest pain", "stomach pain") and not m("rash", "fever") and not m("dizziness", "drowsiness")
+
+
+def test_tag_synonyms():
+    assert same_value("administration", {"tags": ["swallow_whole", "do_not_chew_or_crush"]}, {"tags": ["swallow_whole"]})
+    assert same_value("food_timing", {"tags": ["with_food", "with_milk"]}, {"tags": ["with_meals_or_milk"]})
+    assert not same_value("food_timing", {"tags": ["with_food"]}, {"tags": ["empty_stomach"]})

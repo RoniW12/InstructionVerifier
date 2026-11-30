@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import yaml
@@ -10,6 +11,23 @@ ROOT = Path(__file__).resolve().parents[2]          # teachback/
 CODE = ROOT / "Code"
 DATA = ROOT / "Data"
 PROMPTS = CODE / "prompts"
+
+
+def load_env(path: Path = ROOT / ".env") -> None:
+    """Read KEY=VALUE lines from the repo's .env into the environment (values already set win)."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k, v = k.strip(), v.strip().strip('"').strip("'")
+        if k and v and not os.environ.get(k):
+            os.environ[k] = v
+
+
+load_env()
 
 
 def load_cfg(path: Path | None = None) -> dict:

@@ -1,0 +1,52 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130153820
+Username: REEM-HELLNOX\Reem
+RunAs User: REEM-HELLNOX\Reem
+Configuration Name: 
+Machine: REEM-HELLNOX (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Mine 3\PycharmProjects\InstructionVerifier\run_pilot.ps1
+Process ID: 42816
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: C:\Users\Mine 3\PycharmProjects\InstructionVerifier\Code\.venv\Scripts\python.exe -m pip instal
+l --upgrade pip
+generator  OK    gpt-5-mini @ https://teachback-resource.openai.azure.com/openai/v1/
+verifier   OK    qwen3.8-verifier @ http://localhost:11434/v1
+.........                                                                                                        [100%]
+9 passed in 0.07s
+10 records -> C:\Users\Mine 3\PycharmProjects\InstructionVerifier\Data\pilot\records.jsonl
+doctor amoxicillin-00: ok after 1
+doctor amoxicillin-01: FAILED after 3
+doctor metformin-00: ok after 1
+doctor metformin-01: ok after 1
+doctor ibuprofen-00: ok after 1
+doctor ibuprofen-01: ok after 1
+doctor omeprazole-00: ok after 1
+doctor omeprazole-01: ok after 1
+doctor sertraline-00: ok after 1
+doctor sertraline-01: ok after 1
+patient texts: 36 kept, 9 dropped
+usage: {'generator': {'calls': 27, 'cached': 42, 'prompt_tokens': 7791, 'completion_tokens': 24758}, 'verifier': {'calls
+': 66, 'cached': 3, 'prompt_tokens': 77018, 'completion_tokens': 76849}}
+ "patient_words": {
+  "min": 33,
+  "mean": 73.3,
+  "max": 134
+ }
+}
+EDA -> C:\Users\Mine 3\PycharmProjects\InstructionVerifier\Results\eda_pilot_real.json
+PILOT FINISHED. Outputs in Data\pilot, EDA in Results. Log: C:\Users\Mine 3\PycharmProjects\InstructionVerifier\Data\pilot\run-20261130-1538.log
+**********************
+Windows PowerShell transcript end
+End time: 20261130170014
+**********************

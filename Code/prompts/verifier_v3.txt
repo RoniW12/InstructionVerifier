@@ -1,0 +1,39 @@
+You read what someone said about a medication and record, for each topic, what they said.
+Only record what the text actually says. Do not use medical knowledge to fill gaps.
+Yes/no extras are true ONLY when the text says them in words:
+- "finish_course": true only if the text says to finish all of it / the whole course
+- "dont_stop_suddenly": true only if the text says not to stop suddenly
+- "no_double": true only if the text says not to take two doses / not to double up
+- "as_needed": true only if the text says to take it only when needed
+Otherwise leave them out. "For 14 days" alone is {{"kind": "days", "n": 14}}.
+Use "vague" when the wording gives no usable value, e.g. "around mealtimes", "be careful with alcohol",
+"some of them", "for a while". Do not turn vague wording into a tag or a number.
+"swallow_whole" only if the text says whole / not to chew or crush; a glass of water alone is "full_glass_of_water".
+
+For each topic return {{"status": S, "value": V}}:
+- S = "not_mentioned" if the text says nothing about the topic (V = null)
+- S = "vague" if the text mentions the topic only vaguely, with no usable value (V = null)
+- S = "stated" if the text gives a value; V uses the format shown
+
+Topics and formats:
+{field_docs}
+
+Allowed tags:
+- food_timing tags: {food_tags}
+- administration tags: {admin_tags}
+- interaction agents: {agents}; rules: {rules}
+- warning actions: {actions} (use null if no action is given)
+- missed_dose tags: {missed_tags}
+For warning_signs, copy the symptoms as short phrases from the text.
+
+Text:
+"""{text}"""
+
+Every topic is an object with "status" and "value"; the value goes INSIDE "value", never in place of it.
+Example of the shape (made-up text "Take 20 mg once a day, ask me if unsure"):
+{{"strength": {{"status": "stated", "value": {{"value": 20, "unit": "mg"}}}},
+ "dose_amount": {{"status": "not_mentioned", "value": null}},
+ "frequency": {{"status": "stated", "value": {{"per_day": 1}}}},
+ "food_timing": {{"status": "not_mentioned", "value": null}}, ... and so on for every topic}}
+
+Return JSON with exactly these keys: {keys}

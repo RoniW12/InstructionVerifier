@@ -11,7 +11,7 @@ import random
 
 from .common import DATA, load_card, load_cfg, prompt, read_jsonl, write_jsonl
 from .edit_ops import LENGTH_WORDS, NOISE_TEXT, patient_lines, sample_spec, sample_styles
-from .llm import LLM
+from .llm import LLM, FilteredError
 from .schema import FIELD_NAMES, FIELDS, render
 from .verify import check_doctor, check_patient, perfect_doctor_reading, perfect_patient_reading, verifier_prompt
 
@@ -66,8 +66,12 @@ def run_doctor(records, cfg, gen, ver, rng, tries=3):
         for attempt in range(1, tries + 1):
             a = doctor_attrs(r, cfg, rng)
             p = doctor_prompt(r, a)
-            text = gen.json(p, meta={"stage": "doctor", "record_id": r["record_id"], "attempt": attempt},
-                            mock_answer=lambda: _mock_doctor(r))["text"]
+            try:
+                text = gen.json(p, meta={"stage": "doctor", "record_id": r["record_id"], "attempt": attempt},
+                                mock_answer=lambda: _mock_doctor(r))["text"]
+            except FilteredError:
+                text, ok, bad, ext = None, False, ["content_filter"], None
+                break
             if ver is None:  # verifier not available: keep the text, verify later with --verify-only
                 ok, bad, ext = None, [], None
                 break
@@ -94,8 +98,12 @@ def run_patient(records, doctors, cfg, gen, ver, rng, n_versions, tries=2):
             spec = sample_spec(r, card, cfg, rng, v, style)
             p = patient_prompt(spec, r)
             for attempt in range(1, tries + 1):
-                text = gen.json(p, meta={"stage": "patient", "pair_id": spec["pair_id"], "attempt": attempt},
-                                mock_answer=lambda: _mock_patient(spec, r))["text"]
+                try:
+                    text = gen.json(p, meta={"stage": "patient", "pair_id": spec["pair_id"], "attempt": attempt},
+                                    mock_answer=lambda: _mock_patient(spec, r))["text"]
+                except FilteredError:
+                    text, ok, bad, ext = None, False, ["content_filter"], None
+                    break
                 if ver is None:
                     ok, bad, ext = None, [], None
                     break

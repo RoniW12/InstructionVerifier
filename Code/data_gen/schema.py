@@ -120,7 +120,7 @@ def render(field: str, v: dict) -> str:
     if field == "duration":
         k = v["kind"]
         base = {"days": f"for {v.get('n')} days", "weeks": f"for {v.get('n')} weeks",
-                "ongoing": "every day, long term", "as_short_as_possible": "only for as long as you need it",
+                "ongoing": "long term (keep taking it, no end date)", "as_short_as_possible": "only for as long as you need it",
                 "until_feel_better": "until you feel better"}[k]
         if v.get("finish_course"):
             base += ", and finish all of it even if you feel better"
@@ -155,15 +155,47 @@ def _freq_key(v: dict, tid_equals_q8h: bool):
 
 
 def _words(s: str) -> set:
-    stop = {"a", "an", "the", "of", "or", "and", "your", "in", "on", "to", "you", "any", "other", "very"}
+    stop = {"a", "an", "the", "of", "or", "and", "your", "in", "on", "to", "you", "any", "other", "very",
+            # generic symptom words: they alone must not make two symptoms match ("chest pain" vs "stomach pain")
+            "pain", "feeling", "feel", "trouble", "problems", "problem", "unusual", "severe", "new", "signs", "sign"}
     return {w for w in re.findall(r"[a-z]+", s.lower()) if w not in stop}
+
+
+def _stem(w: str) -> str:
+    for suf in ("iness", "ness", "ing", "ed", "es", "s", "ly"):
+        if len(w) > len(suf) + 3 and w.endswith(suf):
+            return w[: -len(suf)] + ("y" if suf == "iness" else "")
+    return w
+
+
+def _word_eq(a: str, b: str) -> bool:
+    """Same word up to its ending: sleepy~sleepiness, worse~worsens, suicide~suicidal, agitated~agitation."""
+    a, b = _stem(a), _stem(b)
+    if a == b:
+        return True
+    n = min(len(a), len(b))
+    return n >= 4 and a[:4] == b[:4] and (n < 6 or a[:n - 1] == b[:n - 1] or a[:5] == b[:5])
 
 
 def symptom_match(a: str, b: str) -> bool:
     wa, wb = _words(a), _words(b)
     if not wa or not wb:
         return False
-    return len(wa & wb) / min(len(wa), len(wb)) >= 0.5
+    shared = sum(any(_word_eq(x, y) for y in wb) for x in wa)
+    return shared / min(len(wa), len(wb)) >= 0.5
+
+
+def _canon_tags(field: str, tags) -> set:
+    """Tags that say the same thing in other words count as one."""
+    t = set(tags)
+    if field == "administration" and "do_not_chew_or_crush" in t:
+        t = (t - {"do_not_chew_or_crush"}) | {"swallow_whole"}
+    if field == "food_timing":
+        if {"with_food", "with_milk"} <= t:
+            t = (t - {"with_food", "with_milk"}) | {"with_meals_or_milk"}
+        if "with_meals" in t:
+            t = (t - {"with_meals"}) | {"with_food"}
+    return t
 
 
 def same_value(field: str, a: dict, b: dict, tid_equals_q8h: bool = True) -> bool:
@@ -179,7 +211,7 @@ def same_value(field: str, a: dict, b: dict, tid_equals_q8h: bool = True) -> boo
     if field == "frequency":
         return _freq_key(a, tid_equals_q8h) == _freq_key(b, tid_equals_q8h)
     if field in ("food_timing", "administration"):
-        return set(a["tags"]) == set(b["tags"])
+        return _canon_tags(field, a["tags"]) == _canon_tags(field, b["tags"])
     if field == "duration":
         def key(v):
             k, n = v["kind"], v.get("n")
@@ -219,7 +251,7 @@ def _ws_relation(said: dict, ref: dict) -> str:
 def is_subset(field: str, said: dict, ref: dict) -> bool:
     """True when `said` gives part of a list field's content and nothing wrong."""
     if field in ("food_timing", "administration"):
-        return set(said["tags"]) < set(ref["tags"])
+        return _canon_tags(field, said["tags"]) < _canon_tags(field, ref["tags"])
     if field == "interactions":
         s = {(i["agent"], i["rule"]) for i in said["items"]}
         return 0 < len(s) and s < {(i["agent"], i["rule"]) for i in ref["items"]}

@@ -12,7 +12,11 @@ import os
 import re
 import time
 
-from .common import DATA, append_jsonl
+from .common import DATA, append_jsonl, read_jsonl
+
+
+class FilteredError(RuntimeError):
+    """The provider's content filter refused the prompt (e.g. Azure on self-harm warnings). Not retried."""
 
 
 class LLM:
@@ -24,7 +28,14 @@ class LLM:
             if v:
                 self.cfg[k] = v
         self.log = (log_dir or DATA / "logs") / f"{role}.jsonl"
-        self.usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
+        self.usage = {"calls": 0, "cached": 0, "prompt_tokens": 0, "completion_tokens": 0}
+        # Resume: answers already in the log for the same model and prompt are reused, in order,
+        # so a crashed or repeated run does not pay for (or wait on) the same call twice.
+        self.cache, self.cache_used = {}, {}
+        if not mock:
+            for e in read_jsonl(self.log):
+                if not e.get("mock") and e.get("model") == self.cfg["model"] and e.get("response") is not None:
+                    self.cache.setdefault(e["prompt_sha"], []).append(e["response"])
         self.client = None
         if not mock:
             from openai import OpenAI  # imported here so tests run without the package
@@ -33,6 +44,12 @@ class LLM:
 
     def json(self, prompt: str, meta: dict | None = None, mock_answer=None, temperature=None) -> dict:
         t0 = time.time()
+        sha = hashlib.sha1(prompt.encode()).hexdigest()[:12]
+        hits, used = self.cache.get(sha, []), self.cache_used.get(sha, 0)
+        if not self.mock and used < len(hits):
+            self.cache_used[sha] = used + 1
+            self.usage["cached"] += 1
+            return hits[used]
         if self.mock:
             out, usage = (mock_answer() if callable(mock_answer) else mock_answer), {}
         else:
@@ -41,7 +58,7 @@ class LLM:
         self.usage["prompt_tokens"] += usage.get("prompt_tokens", 0)
         self.usage["completion_tokens"] += usage.get("completion_tokens", 0)
         append_jsonl(self.log, {"ts": round(t0, 2), "role": self.role, "model": self.cfg["model"], "mock": self.mock,
-                                "prompt_sha": hashlib.sha1(prompt.encode()).hexdigest()[:12], "meta": meta or {},
+                                "prompt_sha": sha, "meta": meta or {},
                                 "seconds": round(time.time() - t0, 2), "usage": usage, "prompt": prompt, "response": out})
         return out
 
@@ -49,18 +66,24 @@ class LLM:
         last = None
         for attempt in range(4):
             try:
-                kw = dict(model=self.cfg["model"], messages=[{"role": "user", "content": prompt}],
+                content = prompt + (self.cfg.get("prompt_suffix") or "")   # e.g. " /no_think" for Qwen3
+                kw = dict(model=self.cfg["model"], messages=[{"role": "user", "content": content}],
                           response_format={"type": "json_object"})
                 # Reasoning models (GPT-5 family) reject a custom temperature: set temperature: null in gen.yaml.
                 if self.cfg.get("temperature") is not None and temperature is not None:
                     kw["temperature"] = temperature
                 if self.cfg.get("reasoning_effort"):
                     kw["reasoning_effort"] = self.cfg["reasoning_effort"]
+                if self.cfg.get("max_tokens"):   # stops runaway answers (local models in JSON mode can loop)
+                    key = "max_completion_tokens" if self.cfg.get("reasoning_effort") else "max_tokens"
+                    kw[key] = self.cfg["max_tokens"]
                 r = self.client.chat.completions.create(**kw)
                 text = r.choices[0].message.content
                 usage = {"prompt_tokens": r.usage.prompt_tokens, "completion_tokens": r.usage.completion_tokens} if r.usage else {}
                 return parse_json(text), usage
             except Exception as e:  # network errors, rate limits, bad JSON
+                if "content management policy" in str(e) or "content_filter" in str(e):
+                    raise FilteredError(str(e)[:300]) from e
                 last = e
                 time.sleep(2 ** attempt)
         raise RuntimeError(f"{self.role} call failed after retries: {last}")

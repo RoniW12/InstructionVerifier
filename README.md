@@ -41,6 +41,9 @@ Models (`Code/configs/gen.yaml`):
 - Generator: `gpt-5-mini` on Azure AI Foundry (project TeachBack), key in `AZURE_OPENAI_API_KEY`.
 - Verifier: a local Qwen model on your PC, a different family. Serve it OpenAI-compatibly: llama.cpp `llama-server`
   on port 8080 (the default here), or set `VERIFIER_BASE_URL` / `VERIFIER_MODEL` in `.env` for Ollama or LM Studio.
+- Verifier model in Ollama: `qwen3.8:27b` with a 12k context (the default 4k cuts off its reasoning). Create it once:
+  `ollama pull qwen3.8:27b`, then a file `Modelfile` with the two lines `FROM qwen3.8:27b` and `PARAMETER num_ctx 12288`,
+  then `ollama create qwen3.8-verifier -f Modelfile`.
 - Check both: `python -m data_gen.check_models generator verifier` (from `Code/`).
 - The B1/B2 judge (later) is Gemini, a third family.
 
