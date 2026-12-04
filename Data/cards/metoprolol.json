@@ -1,0 +1,154 @@
+{
+ "drug": "metoprolol",
+ "class": "cardiovascular",
+ "status": "draft",
+ "note": "DRAFT from the openFDA label text by Claude. Check every value and source before use; values marked CHECK are not stated in the label.",
+ "label": {
+  "set_id": "00de1f16-f979-4dbf-aa60-246ffac8d410",
+  "effective_time": "20261113",
+  "generic_name": "METOPROLOL TARTRATE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 25,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 50,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 100,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "hypertension initial (single daily)",
+   "source": "2.1 Hypertension: usual initial dosage is 100 mg daily; take with or immediately following meals",
+   "strength": {
+    "value": 100,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Hypertension (chronic therapy)"
+    }
+   ]
+  },
+  {
+   "name": "angina pectoris initial (divided doses)",
+   "source": "2.2 Angina Pectoris: usual initial dosage is 100 mg daily given in two divided doses; take with or immediately following meals",
+   "strength": {
+    "value": 50,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 Angina Pectoris (chronic therapy)"
+    }
+   ]
+  },
+  {
+   "name": "myocardial infarction initial oral (first 48 hours)",
+   "source": "2.3 Myocardial Infarction: initiate metoprolol tartrate tablets, 50 mg every 6 hours, continue for 48 hours",
+   "strength": {
+    "value": 50,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 4
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 2,
+     "source": "2.3 Myocardial Infarction"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_meals"
+   ]
+  },
+  "source": "2 DOSAGE AND ADMINISTRATION; 2.1 and 2.2: take with or immediately following meals"
+ },
+ "administration": null,
+ "interactions": null,
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "worsening chest pain"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "shortness of breath or difficulty breathing",
+      "swelling of the feet or legs"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "wheezing or breathing problems"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "5 WARNINGS AND PRECAUTIONS (5.1, 5.2, 5.3, 5.6) and 17 PATIENT COUNSELING INFORMATION"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "skip_take_next",
+   "no_double": true
+  },
+  "source": "17 PATIENT COUNSELING INFORMATION: If a dose is missed, the patient should take only the next scheduled dose (without doubling it)"
+ },
+ "max_daily": null,
+ "cleanup": [
+  "regimen 'myocardial infarction maintenance': removed durations the schema can't express (months/hours)",
+  "regimen 'myocardial infarction maintenance' dropped: no usable duration",
+  "interactions dropped: no items in the vocabulary",
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: warning signs rewritten in patient words (removed infant, clinician-only and non-symptom items)"
+ ]
+}

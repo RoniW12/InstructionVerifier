@@ -1,0 +1,153 @@
+{
+ "drug": "furosemide",
+ "class": "cardiovascular",
+ "status": "draft",
+ "note": "DRAFT from the provided label sections. Check every value and source before use.",
+ "label": {
+  "set_id": "3ba730ab-90d4-478a-80b3-1ea3edb03e4d",
+  "effective_time": "20261116",
+  "generic_name": "FUROSEMIDE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 20,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "HOW SUPPLIED"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "edema initial low dose",
+   "source": "DOSAGE AND ADMINISTRATION: Adults - The usual initial dose of furosemide tablets is 20 to 80 mg given as a single dose.",
+   "strength": {
+    "value": 20,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "DOSAGE AND ADMINISTRATION: individualized therapy; maintenance"
+    }
+   ]
+  },
+  {
+   "name": "edema typical dose",
+   "source": "DOSAGE AND ADMINISTRATION: Adults - The usual initial dose of furosemide tablets is 20 to 80 mg given as a single dose; may be given once or twice daily.",
+   "strength": {
+    "value": 40,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "DOSAGE AND ADMINISTRATION: individualized therapy; maintenance"
+    }
+   ]
+  },
+  {
+   "name": "hypertension usual initial regimen",
+   "source": "DOSAGE AND ADMINISTRATION: Adults - The usual initial dose of furosemide tablets for hypertension is 80 mg, usually divided into 40 mg twice a day.",
+   "strength": {
+    "value": 40,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "DOSAGE AND ADMINISTRATION: hypertension therapy"
+    }
+   ]
+  },
+  {
+   "name": "edema, higher dose 80 mg once a day",
+   "source": "edema: 20 to 80 mg as a single dose",
+   "strength": {
+    "value": 80,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  }
+ ],
+ "food_timing": null,
+ "administration": null,
+ "interactions": null,
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "passing less urine than usual",
+      "much less urine than usual"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "ringing in the ears",
+      "hearing loss",
+      "deafness"
+     ],
+     "action": "call_doctor_now",
+     "source": "WARNINGS: Cases of tinnitus and reversible or irreversible hearing impairment and deafness have been reported; associated with high doses, rapid injection, renal impairment, or concomitant ototoxic drugs."
+    },
+    {
+     "symptoms": [
+      "feeling faint or lightheaded",
+      "dizziness on standing"
+     ],
+     "action": "call_doctor_now",
+     "source": "Information for Patients: The postural hypotension that sometimes occurs can usually be managed by getting up slowly."
+    }
+   ]
+  },
+  "source": "WARNINGS; Information for Patients"
+ },
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "food_timing dropped: bad shape",
+  "administration dropped: bad shape",
+  "interactions: removed 6 items outside the vocabulary",
+  "interactions dropped: no items in the vocabulary",
+  "missed_dose dropped: bad shape",
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)",
+  "2026-12-01 review: warning signs rewritten in patient words (removed infant, clinician-only and non-symptom items)"
+ ]
+}

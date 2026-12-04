@@ -1,0 +1,256 @@
+{
+ "drug": "ciprofloxacin",
+ "class": "antibiotics",
+ "status": "draft",
+ "note": "DRAFT from the provided FDA label text. Check every value and source before use.",
+ "label": {
+  "set_id": "14c3bc33-201d-492e-9aee-a4d84c813a3d",
+  "effective_time": "20261008",
+  "generic_name": "CIPROFLOXACIN HYDROCHLORIDE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 250,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 500,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 750,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "250 mg every 12 hours (common adult oral dose)",
+   "source": "2 DOSAGE AND ADMINISTRATION Table 1: Urinary Tract 250 mg to 500 mg every 12 hours; Acute Uncomplicated Cystitis 250 mg every 12 hours",
+   "strength": {
+    "value": 250,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 3,
+     "source": "2.1 Table 1: Acute Uncomplicated Cystitis 250 mg every 12 hours 3 days"
+    },
+    {
+     "kind": "days",
+     "n": 7,
+     "source": "2.1 Table 1: Urinary Tract 250 mg to 500 mg every 12 hours 7 to 14 days"
+    },
+    {
+     "kind": "days",
+     "n": 14,
+     "source": "2.1 Table 1: Urinary Tract 250 mg to 500 mg every 12 hours 7 to 14 days"
+    }
+   ]
+  },
+  {
+   "name": "250 mg single dose (uncomplicated gonorrhea)",
+   "source": "2.1 Table 1: Uncomplicated Urethral and Cervical Gonococcal Infections 250 mg single dose",
+   "strength": {
+    "value": 250,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 1,
+     "source": "2.1 Table 1: Uncomplicated Urethral and Cervical Gonococcal Infections 250 mg single dose"
+    }
+   ]
+  },
+  {
+   "name": "500 mg every 12 hours (common adult oral dose)",
+   "source": "2 DOSAGE AND ADMINISTRATION Table 1: multiple infections (500 mg every 12 hours)",
+   "strength": {
+    "value": 500,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 7,
+     "source": "2.1 Table 1: Skin and Skin Structure 500 mg to 750 mg every 12 hours 7 to 14 days"
+    },
+    {
+     "kind": "days",
+     "n": 14,
+     "source": "2.1 Table 1: Skin and Skin Structure 500 mg to 750 mg every 12 hours 7 to 14 days"
+    },
+    {
+     "kind": "weeks",
+     "n": 4,
+     "source": "2.1 Table 1: Bone and Joint 500 mg to 750 mg every 12 hours 4 to 8 weeks"
+    },
+    {
+     "kind": "weeks",
+     "n": 8,
+     "source": "2.1 Table 1: Bone and Joint 500 mg to 750 mg every 12 hours 4 to 8 weeks"
+    },
+    {
+     "kind": "days",
+     "n": 60,
+     "source": "2.1 Table 1: Inhalational anthrax (post-exposure) 500 mg every 12 hours 60 days"
+    }
+   ]
+  },
+  {
+   "name": "750 mg every 12 hours (high-dose oral option)",
+   "source": "2.1 Table 1: Skin and Skin Structure 500 mg to 750 mg every 12 hours; Bone and Joint 500 mg to 750 mg every 12 hours",
+   "strength": {
+    "value": 750,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 7,
+     "source": "2.1 Table 1: Skin and Skin Structure 500 mg to 750 mg every 12 hours 7 to 14 days"
+    },
+    {
+     "kind": "days",
+     "n": 14,
+     "source": "2.1 Table 1: Skin and Skin Structure 500 mg to 750 mg every 12 hours 7 to 14 days"
+    },
+    {
+     "kind": "weeks",
+     "n": 4,
+     "source": "2.1 Table 1: Bone and Joint 500 mg to 750 mg every 12 hours 4 to 8 weeks"
+    },
+    {
+     "kind": "weeks",
+     "n": 8,
+     "source": "2.1 Table 1: Bone and Joint 500 mg to 750 mg every 12 hours 4 to 8 weeks"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_meals_or_milk"
+   ]
+  },
+  "source": "2.4 With Dairy Products: \"Concomitant administration of ciprofloxacin with dairy products (like milk or yogurt) or calcium-fortified juices alone should be avoided; however, ciprofloxacin may be taken with a meal that contains these products.\""
+ },
+ "administration": {
+  "value": {
+   "tags": [
+    "swallow_whole"
+   ],
+   "note": "Administer ciprofloxacin at least 2 hours before or 6 hours after magnesium/aluminum antacids, sucralfate, polymeric phosphate binders, didanosine chewable/buffered tablets/powder for oral solution, and other products containing calcium, iron or zinc. Assure adequate hydration."
+  },
+  "source": "2.4 Important Administration Instructions With Multivalent Cations; 2.4 Hydration of Patients Receiving Ciprofloxacin | CHECK: 2026-12-01 review removed capsule/dissolve tags that do not fit a tablet"
+ },
+ "interactions": null,
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "pain, swelling, or inflammation of a tendon (for example, Achilles tendon)",
+      "snap or pop in a tendon area",
+      "bruising after an injury in a tendon area",
+      "unable to move the affected area or bear weight"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "pain, burning, tingling, numbness, or weakness in arms, hands, legs, or feet"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "seizures, hallucinations, confusion, severe headache, feeling agitated, suicidal thoughts, or other sudden changes in mood or behavior"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "rash, hives, difficulty breathing, swelling of lips/tongue/face, rapid heartbeat"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "loss of appetite, nausea, vomiting, right upper quadrant tenderness, yellowing of the skin or eyes, dark urine, light colored stools"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "watery or bloody stools, stomach cramps, fever"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "sudden chest, stomach, or back pain"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "Medication Guide (spl_medguide); 5 WARNINGS AND PRECAUTIONS; 5.1; 5.2; 5.3"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "take_when_remembered_skip_if_close",
+   "no_double": true,
+   "note": "If a dose is missed, take it anytime but not later than 6 hours prior to the next scheduled dose. If less than 6 hours remain before the next dose, do not take the missed dose. Do not take double doses."
+  },
+  "source": "2.4 Missed Doses"
+ },
+ "max_daily": null,
+ "cleanup": [
+  "interactions: removed 5 items outside the vocabulary",
+  "interactions dropped: no items in the vocabulary",
+  "2026-12-01 review: administration tags fixed"
+ ]
+}

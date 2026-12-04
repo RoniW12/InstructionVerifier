@@ -1,0 +1,162 @@
+{
+ "drug": "montelukast",
+ "class": "steroids_respiratory",
+ "status": "draft",
+ "note": "DRAFT from the provided FDA label sections. Check every value and source before use.",
+ "label": {
+  "set_id": "6ffff72c-8784-477b-8722-5434a19881a0",
+  "effective_time": "20261027",
+  "generic_name": "MONTELUKAST SODIUM"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "form": "chewable tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 4,
+    "unit": "mg"
+   },
+   "form": "chewable tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "asthma (adult)",
+   "source": "2 DOSAGE AND ADMINISTRATION; 2.1 Asthma Table 1",
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1,
+    "timing": "evening"
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "spl_medguide: For adults and children 2 years of age and older with asthma: Take montelukast sodium 1 time each day, in the evening. Continue to take montelukast sodium every day for as long as your healthcare provider prescribes it."
+    }
+   ]
+  },
+  {
+   "name": "seasonal or perennial allergic rhinitis (adult)",
+   "source": "2.3 Allergic Rhinitis Table 3 and Table 4",
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.3 Allergic Rhinitis: Take montelukast sodium 1 time each day, at about the same time each day."
+    }
+   ]
+  },
+  {
+   "name": "prevention of exercise-induced bronchoconstriction (EIB) (single-use)",
+   "source": "2.2 Exercise-Induced Bronchoconstriction (EIB) Table 2",
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1,
+    "note": "single dose at least 2 hours before exercise"
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 1,
+     "source": "2.2 For prevention of EIB, administer a single dose of montelukast sodium orally at least 2 hours before exercise."
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food"
+   ]
+  },
+  "source": "spl_medguide: You can take montelukast sodium with food or without food."
+ },
+ "administration": null,
+ "interactions": null,
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "agitation",
+      "aggression",
+      "depression",
+      "sleep disturbances",
+      "suicidal thoughts or behavior",
+      "hallucinations",
+      "memory problems",
+      "anxiety",
+      "restlessness",
+      "stuttering",
+      "tremor",
+      "insomnia",
+      "irritability"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "a feeling of pins and needles or numbness of arms or legs",
+      "flu-like illness",
+      "rash",
+      "severe sinus pain or swelling (sinusitis)"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "BOXED WARNING; 5 WARNINGS AND PRECAUTIONS; 5.1 Neuropsychiatric Events; spl_medguide"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "take_when_remembered_skip_if_close",
+   "no_double": true
+  },
+  "source": "2 DOSAGE AND ADMINISTRATION; spl_medguide: Patients who miss a dose should take the next dose at their regular time and should not take 2 doses at the same time."
+ },
+ "max_daily": null,
+ "cleanup": [
+  "interactions: removed 14 items outside the vocabulary",
+  "interactions dropped: no items in the vocabulary",
+  "2026-12-01 review: administration tags fixed"
+ ]
+}

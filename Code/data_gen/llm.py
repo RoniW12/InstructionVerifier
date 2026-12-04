@@ -27,6 +27,16 @@ class LLM:
             v = os.environ.get(f"{role.upper()}_{k.upper()}")
             if v:
                 self.cfg[k] = v
+        # ...and for switching the generator to a local model: GENERATOR_REASONING_EFFORT=none, GENERATOR_MAX_TOKENS=4000
+        for k, conv in (("reasoning_effort", str), ("temperature", float), ("max_tokens", int)):
+            v = os.environ.get(f"{role.upper()}_{k.upper()}")
+            if v is not None:
+                # "none" is kept for reasoning_effort: Ollama reads reasoning_effort="none" as "thinking off"
+                # (an empty value or "null" removes the setting).
+                if v.lower() in ("", "null") or (v.lower() == "none" and k != "reasoning_effort"):
+                    self.cfg[k] = None
+                else:
+                    self.cfg[k] = conv(v)
         self.log = (log_dir or DATA / "logs") / f"{role}.jsonl"
         self.usage = {"calls": 0, "cached": 0, "prompt_tokens": 0, "completion_tokens": 0}
         # Resume: answers already in the log for the same model and prompt are reused, in order,
@@ -42,18 +52,20 @@ class LLM:
             key = os.environ.get(self.cfg.get("api_key_env") or "OPENAI_API_KEY", "not-needed")
             self.client = OpenAI(api_key=key, base_url=self.cfg.get("base_url"))
 
-    def json(self, prompt: str, meta: dict | None = None, mock_answer=None, temperature=None) -> dict:
+    def json(self, prompt: str, meta: dict | None = None, mock_answer=None, temperature=None, text_ok=False) -> dict:
+        """text_ok: the answer is a single text; a reply that is a bare string or plain text (not a JSON object)
+        is accepted as {"text": ...}. Local models in JSON mode often answer that way."""
         t0 = time.time()
         sha = hashlib.sha1(prompt.encode()).hexdigest()[:12]
         hits, used = self.cache.get(sha, []), self.cache_used.get(sha, 0)
         if not self.mock and used < len(hits):
             self.cache_used[sha] = used + 1
             self.usage["cached"] += 1
-            return hits[used]
+            return as_text_answer(hits[used]) if text_ok else hits[used]
         if self.mock:
             out, usage = (mock_answer() if callable(mock_answer) else mock_answer), {}
         else:
-            out, usage = self._call(prompt, self.cfg.get("temperature") if temperature is None else temperature)
+            out, usage = self._call(prompt, self.cfg.get("temperature") if temperature is None else temperature, text_ok)
         self.usage["calls"] += 1
         self.usage["prompt_tokens"] += usage.get("prompt_tokens", 0)
         self.usage["completion_tokens"] += usage.get("completion_tokens", 0)
@@ -62,7 +74,7 @@ class LLM:
                                 "seconds": round(time.time() - t0, 2), "usage": usage, "prompt": prompt, "response": out})
         return out
 
-    def _call(self, prompt: str, temperature) -> tuple[dict, dict]:
+    def _call(self, prompt: str, temperature, text_ok=False) -> tuple[dict, dict]:
         last = None
         for attempt in range(4):
             try:
@@ -75,11 +87,19 @@ class LLM:
                 if self.cfg.get("reasoning_effort"):
                     kw["reasoning_effort"] = self.cfg["reasoning_effort"]
                 if self.cfg.get("max_tokens"):   # stops runaway answers (local models in JSON mode can loop)
-                    key = "max_completion_tokens" if self.cfg.get("reasoning_effort") else "max_tokens"
+                    local = "localhost" in (self.cfg.get("base_url") or "") or "127.0.0.1" in (self.cfg.get("base_url") or "")
+                    key = "max_completion_tokens" if self.cfg.get("reasoning_effort") and not local else "max_tokens"
                     kw[key] = self.cfg["max_tokens"]
                 r = self.client.chat.completions.create(**kw)
                 text = r.choices[0].message.content
+                if not (text or "").strip():
+                    # A thinking model can spend all of max_tokens on its reasoning and return no answer.
+                    raise ValueError(f"empty answer (finish_reason={r.choices[0].finish_reason}; "
+                                     "the reasoning may have used up max_tokens)")
                 usage = {"prompt_tokens": r.usage.prompt_tokens, "completion_tokens": r.usage.completion_tokens} if r.usage else {}
+                text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
+                if text_ok:
+                    return as_text_answer(text), usage
                 return parse_json(text), usage
             except Exception as e:  # network errors, rate limits, bad JSON
                 if "content management policy" in str(e) or "content_filter" in str(e):
@@ -87,6 +107,22 @@ class LLM:
                 last = e
                 time.sleep(2 ** attempt)
         raise RuntimeError(f"{self.role} call failed after retries: {last}")
+
+
+def as_text_answer(reply) -> dict:
+    """{"text": ...} from a reply that is a JSON object with "text", a JSON string, or plain text."""
+    if isinstance(reply, dict):
+        if isinstance(reply.get("text"), str):
+            return reply
+        strs = [v for v in reply.values() if isinstance(v, str)]
+        return {"text": strs[0]} if len(strs) == 1 else reply
+    if isinstance(reply, str):
+        s = reply.strip()
+        try:
+            return as_text_answer(parse_json(s)) if s[:1] in "{\"" else {"text": s}
+        except (json.JSONDecodeError, ValueError):
+            return {"text": s.strip('"')}
+    return {"text": None}
 
 
 def parse_json(text: str) -> dict:

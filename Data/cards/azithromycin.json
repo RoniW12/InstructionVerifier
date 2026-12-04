@@ -1,0 +1,184 @@
+{
+ "drug": "azithromycin",
+ "class": "antibiotics",
+ "status": "draft",
+ "note": "DRAFT from the provided FDA label text. Check every value and source before use.",
+ "label": {
+  "set_id": "24c07398-84ad-48e2-9625-e9073c28fb73",
+  "effective_time": "20261109",
+  "generic_name": "AZITHROMYCIN"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 250,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 500,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "community-acquired pneumonia / typical 5-day course",
+   "source": "2 DOSAGE AND ADMINISTRATION; Table 1: 500 mg Day 1, then 250 mg once daily Days 2-5",
+   "strength": {
+    "value": 500,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 5,
+     "source": "2.1 Table 1"
+    }
+   ]
+  },
+  {
+   "name": "acute bacterial sinusitis (3-day)",
+   "source": "2 DOSAGE AND ADMINISTRATION; Table 1: 500 mg once daily for 3 days",
+   "strength": {
+    "value": 500,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 3,
+     "source": "2.1 Table 1"
+    }
+   ]
+  },
+  {
+   "name": "genital ulcer disease (chancroid) — single dose",
+   "source": "2 DOSAGE AND ADMINISTRATION; Table 1: One single 1 gram dose",
+   "strength": {
+    "value": 500,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 2,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 1,
+     "source": "2.1 Table 1"
+    }
+   ]
+  },
+  {
+   "name": "gonococcal urethritis and cervicitis — single dose",
+   "source": "2 DOSAGE AND ADMINISTRATION; Table 1: One single 2 gram dose",
+   "strength": {
+    "value": 500,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 4,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 1,
+     "source": "2.1 Table 1"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food"
+   ]
+  },
+  "source": "2.1 Recommended Dosage for Adult Patients; spl_patient_package_insert: Azithromycin tablets can be taken with or without food"
+ },
+ "administration": null,
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "antacids",
+     "rule": "avoid"
+    },
+    {
+     "agent": "blood_thinners",
+     "rule": "tell_doctor"
+    }
+   ]
+  },
+  "source": "17 PATIENT COUNSELING INFORMATION: advise patients not to take aluminum and magnesium containing antacids and azithromycin simultaneously; 7 DRUG INTERACTIONS: Warfarin (7.2) and Nelfinavir (7.1)"
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "hives, swelling, difficulty breathing, or other signs of an allergic reaction",
+      "severe skin reactions (for example blistering, peeling skin)"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "yellowing of the skin or eyes, dark urine, severe stomach/abdominal pain",
+      "signs or symptoms of hepatitis"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "watery or bloody stools, stomach cramps, fever"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "5 WARNINGS AND PRECAUTIONS (5.1, 5.2, 5.3, 5.6) and 17 PATIENT COUNSELING INFORMATION; spl_patient_package_insert"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "take_when_remembered_skip_if_close",
+   "no_double": true
+  },
+  "source": "spl_patient_package_insert: Do not skip any doses... If you skip doses, ..."
+ },
+ "max_daily": null,
+ "cleanup": [
+  "administration dropped: bad shape",
+  "interactions: removed 1 items outside the vocabulary",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)",
+  "2026-12-01 review: warning signs rewritten in patient words (removed infant, clinician-only and non-symptom items)"
+ ]
+}

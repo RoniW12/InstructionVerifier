@@ -62,10 +62,10 @@ RULES = {
 ACTIONS = {
     "emergency_help": "get emergency help right away",
     "stop_and_call_doctor_now": "stop taking it and call your doctor right away",
-    "stop_and_report": "stop taking it right away and tell your doctor",
+    "stop_and_report": "stop taking it and tell your doctor about it soon (it is not an emergency)",
     "call_doctor_now": "call your doctor right away",
     "call_doctor_or_911": "call your doctor right away, or 911 in an emergency",
-    "call_doctor_soon": "contact your doctor as soon as possible",
+    "call_doctor_soon": "contact your doctor soon (it is not an emergency)",
     "wait_and_see": "wait and see if it passes", "take_extra_dose": "take an extra dose",
 }
 MISSED = {
@@ -119,8 +119,9 @@ def render(field: str, v: dict) -> str:
         return "; ".join(ADMIN[t] for t in v["tags"])
     if field == "duration":
         k = v["kind"]
-        base = {"days": f"for {v.get('n')} days", "weeks": f"for {v.get('n')} weeks",
-                "ongoing": "long term (keep taking it, no end date)", "as_short_as_possible": "only for as long as you need it",
+        n = v.get("n")
+        base = {"days": "for 1 day (a single day)" if n == 1 else f"for {n} days", "weeks": "for 1 week" if n == 1 else f"for {n} weeks",
+                "ongoing": "long term (keep taking it, no end date)", "as_short_as_possible": "for the shortest time possible",
                 "until_feel_better": "until you feel better"}[k]
         if v.get("finish_course"):
             base += ", and finish all of it even if you feel better"
@@ -157,8 +158,40 @@ def _freq_key(v: dict, tid_equals_q8h: bool):
 def _words(s: str) -> set:
     stop = {"a", "an", "the", "of", "or", "and", "your", "in", "on", "to", "you", "any", "other", "very",
             # generic symptom words: they alone must not make two symptoms match ("chest pain" vs "stomach pain")
-            "pain", "feeling", "feel", "trouble", "problems", "problem", "unusual", "severe", "new", "signs", "sign"}
-    return {w for w in re.findall(r"[a-z]+", s.lower()) if w not in stop}
+            "pain", "feeling", "feel", "trouble", "problems", "problem", "unusual", "severe", "new", "signs", "sign",
+            "bad", "really", "lot", "get", "getting", "keep", "becomes", "my", "if", "like",
+            "symptom", "symptoms", "suggest", "that", "show", "notice", "have",
+            "discomfort", "extreme", "extremely", "part", "area", "especially", "your", "cage"}
+    s = f" {s.lower()} "
+    for a, b in LAY_PHRASES:
+        s = s.replace(a, b)
+    words = (LAY_WORDS.get(w, w) for w in re.findall(r"[a-z]+", s))
+    return {w for w in words if w not in stop}
+
+
+# Plain words patients use for the label's terms (counted as the same symptom word).
+LAY_PHRASES = [("without a known cause", "unexplained"), ("without known cause", "unexplained"), ("for no reason", "unexplained"),
+               ("no known cause", "unexplained"), ("keeps going", "lasts long"), ("long-lasting", "lasts long"),
+               ("hypotension", "low blood pressure"), ("hypertension", "high blood pressure"),
+               ("kill myself", "suicide"), ("killing myself", "suicide"), ("end my life", "suicide"), ("commit suicide", "suicide"),
+               ("yellowing of the skin", "jaundice"), ("yellowing of skin", "jaundice"), ("yellow skin", "jaundice"),
+               ("yellowing skin", "jaundice"), ("yellow eyes", "jaundice"), ("throw up", "vomit"), ("throwing up", "vomit"), ("feeling sick", "nausea"), ("feel sick", "nausea"),
+               ("sick to my stomach", "nausea"), ("the runs", "diarrhea"), ("loose stool", "diarrhea"),
+               ("passing out", "faint"), ("pass out", "faint"), ("short of breath", "breathing"),
+               ("under my right ribs", "right upper stomach"), ("under the right ribs", "right upper stomach"),
+               ("under right ribs", "right upper stomach"), ("below my right ribs", "right upper stomach"),
+               ("right side under my ribs", "right upper stomach"), ("upper-right", "right upper"), ("upper right", "right upper"), ("worn out", "fatigue"),
+               ("light-headed", "lightheaded"), ("light headed", "lightheaded"), (" bp ", " blood pressure "), ("low-blood-pressure", "low blood pressure")]
+LAY_WORDS = {"yellow": "jaundice", "yellowing": "jaundice", "yellowish": "jaundice",
+             "belly": "stomach", "tummy": "stomach", "abdominal": "stomach", "abdomen": "stomach", "gut": "stomach",
+             "pee": "urine", "peeing": "urine", "urinate": "urine", "urination": "urine",
+             "poop": "stool", "stools": "stool", "bowel": "stool", "loose": "diarrhea", "runny": "diarrhea",
+             "queasy": "nausea", "nauseous": "nausea", "vomiting": "vomit", "puking": "vomit",
+             "fainting": "faint", "fainted": "faint", "passed": "faint", "itchy": "itching", "itch": "itching",
+             "hives": "hive", "breathe": "breathing", "breath": "breathing", "dizzy": "dizziness", "lightheaded": "dizziness", "lightheadedness": "dizziness", "dizzyness": "dizziness",
+             "tired": "fatigue", "tiredness": "fatigue", "exhausted": "fatigue", "exhaustion": "fatigue", "weary": "fatigue", "swollen": "swelling", "swells": "swelling", "strange": "unusual", "sleepy": "drowsiness", "drowsy": "drowsiness", "sleepiness": "drowsiness", "puffy": "swelling", "larger": "growing", "bigger": "growing", "grow": "growing", "grows": "growing",
+             "enlarging": "growing", "periods": "menstrual", "period": "menstrual", "poo": "stool", "ribs": "rib", "below": "under", "beneath": "under", "feet": "foot", "legs": "leg", "arms": "arm",
+             "hands": "hand", "bowels": "stool", "impulses": "urges", "impulse": "urges", "urge": "urges", "trying": "attempts", "attempt": "attempts", "puffs": "swelling", "soreness": "tenderness", "sore": "tenderness", "tender": "tenderness"}
 
 
 def _stem(w: str) -> str:
@@ -178,7 +211,25 @@ def _word_eq(a: str, b: str) -> bool:
 
 
 def symptom_match(a: str, b: str) -> bool:
+    """Same symptom in other words. A card entry that lists several symptoms ("jaundice, dark urine, nausea")
+    matches any one of them."""
+    if _symptom_match1(a, b):
+        return True
+    parts_b = [x for x in re.split(r",|;| or ", b) if x.strip()]
+    parts_a = [x for x in re.split(r",|;| or ", a) if x.strip()]
+    return (len(parts_b) > 1 and any(_symptom_match1(a, x) for x in parts_b)) or \
+           (len(parts_a) > 1 and all(any(_symptom_match1(x, y) for y in [b] + parts_b) for x in parts_a))
+
+
+BODY = {"stomach", "chest", "skin", "muscle", "head", "back", "leg", "legs", "arm", "arms", "eye", "eyes", "mouth",
+        "throat", "face", "joint", "joints", "foot", "feet", "hand", "hands", "urine", "stool"}
+OPPOSITES = [("high", "low"), ("fast", "slow"), ("more", "less"), ("increase", "decrease"), ("hot", "cold")]
+
+
+def _symptom_match1(a: str, b: str) -> bool:
     wa, wb = _words(a), _words(b)
+    if any((x in wa and y in wb) or (y in wa and x in wb) for x, y in OPPOSITES):
+        return False
     if not wa or not wb:
         return False
     shared = sum(any(_word_eq(x, y) for y in wb) for x in wa)
@@ -191,11 +242,18 @@ def _canon_tags(field: str, tags) -> set:
     if field == "administration" and "do_not_chew_or_crush" in t:
         t = (t - {"do_not_chew_or_crush"}) | {"swallow_whole"}
     if field == "food_timing":
+        if "with_food" in t and t & {"start_of_meal", "after_meal"}:
+            t = t - {"with_food"}            # "at the start of a meal" already says with food
         if {"with_food", "with_milk"} <= t:
             t = (t - {"with_food", "with_milk"}) | {"with_meals_or_milk"}
         if "with_meals" in t:
             t = (t - {"with_meals"}) | {"with_food"}
     return t
+
+
+def _missed_tag(tag: str) -> str:
+    """"take two next time" and "take two together" are the same instruction."""
+    return "double_next_dose" if tag == "take_two_if_missed" else tag
 
 
 def same_value(field: str, a: dict, b: dict, tid_equals_q8h: bool = True) -> bool:
@@ -224,8 +282,15 @@ def same_value(field: str, a: dict, b: dict, tid_equals_q8h: bool = True) -> boo
     if field == "warning_signs":
         return _ws_relation(a, b) == "same"
     if field == "missed_dose":
-        return a["tag"] == b["tag"] and bool(a.get("no_double")) == bool(b.get("no_double"))
+        return _missed_tag(a["tag"]) == _missed_tag(b["tag"]) and bool(a.get("no_double")) == bool(b.get("no_double"))
     raise KeyError(field)
+
+
+def _fragment_of(part: str, whole: str) -> bool:
+    """The reader split one listed symptom ("pain, burning, tingling or weakness in the legs") into pieces."""
+    norm = lambda x: " ".join(re.sub(r"[^a-z ]", " ", x.lower()).split())
+    p, w = norm(part), norm(whole)
+    return bool(p) and len(p) < len(w) and f" {p} " in f" {w} "
 
 
 def _ws_relation(said: dict, ref: dict) -> str:
@@ -234,7 +299,7 @@ def _ws_relation(said: dict, ref: dict) -> str:
     said_syms = [(s, g.get("action")) for g in said["groups"] for s in g["symptoms"]]
     matched, missing_action = 0, False
     for s, act in said_syms:
-        hit = next(((rs, ra) for rs, ra in ref_syms if symptom_match(s, rs)), None)
+        hit = next(((rs, ra) for rs, ra in ref_syms if symptom_match(s, rs) or _fragment_of(s, rs)), None)
         if hit is None:
             return "different"
         if act is None:
@@ -242,7 +307,7 @@ def _ws_relation(said: dict, ref: dict) -> str:
         elif act != hit[1]:
             return "different"
         matched += 1
-    covered = {rs for rs, _ in ref_syms if any(symptom_match(s, rs) for s, _ in said_syms)}
+    covered = {rs for rs, _ in ref_syms if any(symptom_match(s, rs) or _fragment_of(s, rs) for s, _ in said_syms)}
     if len(covered) == len(ref_syms) and not missing_action:
         return "same"
     return "subset" if matched else "different"
@@ -261,5 +326,5 @@ def is_subset(field: str, said: dict, ref: dict) -> bool:
         return said["kind"] == ref["kind"] and said.get("n") == ref.get("n") and \
             ref.get("finish_course") and not said.get("finish_course")
     if field == "missed_dose":
-        return said["tag"] == ref["tag"] and ref.get("no_double") and not said.get("no_double")
+        return _missed_tag(said["tag"]) == _missed_tag(ref["tag"]) and ref.get("no_double") and not said.get("no_double")
     return False

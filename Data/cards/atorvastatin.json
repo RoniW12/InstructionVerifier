@@ -1,0 +1,201 @@
+{
+ "drug": "atorvastatin",
+ "class": "cardiovascular",
+ "status": "draft",
+ "note": "DRAFT from the provided label text. Check every value and source before use.",
+ "label": {
+  "set_id": "10e766cc-c3fd-4584-a0d7-652c516e828c",
+  "effective_time": "20261008",
+  "generic_name": "ATORVASTATIN CALCIUM"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 20,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 40,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 80,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "starting dose (adult)",
+   "source": "2 DOSAGE AND ADMINISTRATION: Recommended starting dosage is 10 mg or 20 mg once daily",
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2 DOSAGE AND ADMINISTRATION"
+    }
+   ]
+  },
+  {
+   "name": "alternative starting dose (adult)",
+   "source": "2 DOSAGE AND ADMINISTRATION: Recommended starting dosage is 10 mg or 20 mg once daily",
+   "strength": {
+    "value": 20,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2 DOSAGE AND ADMINISTRATION"
+    }
+   ]
+  },
+  {
+   "name": "for >45% LDL-C reduction",
+   "source": "2 DOSAGE AND ADMINISTRATION: Patients requiring LDL-C reduction >45% may start at 40 mg once daily",
+   "strength": {
+    "value": 40,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2 DOSAGE AND ADMINISTRATION"
+    }
+   ]
+  },
+  {
+   "name": "maximum recommended adult dose",
+   "source": "2 DOSAGE AND ADMINISTRATION: dosage range is 10 mg to 80 mg once daily",
+   "strength": {
+    "value": 80,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2 DOSAGE AND ADMINISTRATION"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food"
+   ]
+  },
+  "source": "2 DOSAGE AND ADMINISTRATION; 2.1: Take atorvastatin calcium tablets orally once daily at any time of the day, with or without food"
+ },
+ "administration": null,
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "grapefruit",
+     "rule": "avoid"
+    }
+   ]
+  },
+  "source": "17 PATIENT COUNSELING INFORMATION / Patient Information: 'risk is also increased when ... consuming large quantities of grapefruit juice'"
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "unexplained muscle pain",
+      "muscle tenderness",
+      "muscle weakness",
+      "malaise",
+      "fever"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "fatigue",
+      "loss of appetite",
+      "right upper abdominal discomfort",
+      "dark urine",
+      "jaundice"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "swelling of face, lips, tongue, or throat",
+      "difficulty breathing or swallowing",
+      "fainting or feeling dizzy",
+      "very rapid heartbeat",
+      "severe skin rash or itching",
+      "flu-like symptoms including fever, sore throat, cough, tiredness, and joint pain"
+     ],
+     "action": "emergency_help"
+    }
+   ]
+  },
+  "source": "17 PATIENT COUNSELING INFORMATION and Patient Information: myopathy/rhabdomyolysis symptoms; hepatic dysfunction symptoms; serious allergic reaction signs"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "take_when_remembered_skip_if_close",
+   "no_double": true
+  },
+  "source": "2.1 Important Dosage Information; 17 PATIENT COUNSELING INFORMATION: If a dose is missed, advise patients not to take the missed dose and resume with the next scheduled dose"
+ },
+ "max_daily": null,
+ "cleanup": [
+  "administration dropped: bad shape",
+  "max_daily dropped: bad shape"
+ ]
+}

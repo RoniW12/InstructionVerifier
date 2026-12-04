@@ -1,0 +1,162 @@
+{
+ "drug": "ondansetron",
+ "class": "gi_thyroid_bone",
+ "status": "draft",
+ "note": "DRAFT from the provided label sections. Check every value and source before use.",
+ "label": {
+  "set_id": "0b675b09-fe40-435c-b91a-c61cdf767fbf",
+  "effective_time": "20261112",
+  "generic_name": "ONDANSETRON HYDROCHLORIDE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 4,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 8,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 24,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "highly emetogenic chemotherapy prevention (single dose)",
+   "source": "2.1 Table 1: single 24 mg dose administered 30 minutes before highly emetogenic chemotherapy",
+   "strength": {
+    "value": 8,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 3,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 1,
+     "source": "2.1 Table 1"
+    }
+   ]
+  },
+  {
+   "name": "moderately emetogenic chemotherapy prevention (adult)",
+   "source": "2.1 Table 1: 8 mg before chemotherapy, then 8 mg at 8 hours, then 8 mg twice daily for 1 to 2 days after completion",
+   "strength": {
+    "value": 8,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 2,
+     "source": "2.1 Table 1"
+    }
+   ]
+  },
+  {
+   "name": "postoperative (pre-induction)",
+   "source": "2.1 Table 1: 16 mg administered 1 hour before induction of anesthesia (may be given as two 8 mg tablets)",
+   "strength": {
+    "value": 8,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 2,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 1,
+     "source": "2.1 Table 1"
+    }
+   ]
+  }
+ ],
+ "food_timing": null,
+ "administration": null,
+ "interactions": null,
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "fever",
+      "chills",
+      "rash",
+      "breathing problems"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "change in your heart rate",
+      "feeling lightheaded",
+      "fainting (syncopal episode)"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "confusion",
+      "fast heartbeat",
+      "muscle stiffness or twitching",
+      "high fever"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "sudden chest pain",
+      "chest tightness"
+     ],
+     "action": "emergency_help"
+    },
+    {
+     "symptoms": [
+      "severe stomach pain",
+      "bloating",
+      "not being able to pass stool"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "17 PATIENT COUNSELING INFORMATION; 5 WARNINGS AND PRECAUTIONS (5.1, 5.2, 5.3, 5.4, 5.5)"
+ },
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)",
+  "2026-12-01 review: warning signs rewritten in patient words (removed infant, clinician-only and non-symptom items)"
+ ]
+}

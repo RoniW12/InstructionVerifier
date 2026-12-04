@@ -1,0 +1,137 @@
+{
+ "drug": "glimepiride",
+ "class": "diabetes",
+ "status": "draft",
+ "note": "DRAFT from the provided label text. Check every value and source before use; values marked CHECK are not stated in the label.",
+ "label": {
+  "set_id": "2794f86b-d521-414b-8154-5dd1e2519653",
+  "effective_time": "20261113",
+  "generic_name": "GLIMEPIRIDE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 2,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "starting dose 1 mg once daily",
+   "source": "2 DOSAGE AND ADMINISTRATION: Recommended starting dose is 1 mg or 2 mg once daily",
+   "strength": {
+    "value": 1,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2 DOSAGE AND ADMINISTRATION: chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "starting dose 2 mg once daily",
+   "source": "2 DOSAGE AND ADMINISTRATION: Recommended starting dose is 1 mg or 2 mg once daily",
+   "strength": {
+    "value": 2,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2 DOSAGE AND ADMINISTRATION: chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "titration up to maximum 8 mg once daily",
+   "source": "2 DOSAGE AND ADMINISTRATION: increase in 1 or 2 mg increments no more frequently than every 1-2 weeks; maximum recommended dose is 8 mg once daily",
+   "strength": {
+    "value": 4,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 2,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2 DOSAGE AND ADMINISTRATION: chronic therapy"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_meals"
+   ]
+  },
+  "source": "2 DOSAGE AND ADMINISTRATION: Administer with breakfast or first meal of the day"
+ },
+ "administration": null,
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "alcohol",
+     "rule": "avoid"
+    }
+   ]
+  },
+  "source": "5 WARNINGS AND PRECAUTIONS (5.1): Hypoglycemia is more likely when alcohol is ingested"
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "swelling of the face, lips or throat",
+      "trouble breathing",
+      "severe skin rash with blisters"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "shakiness",
+      "sweating",
+      "confusion",
+      "passing out"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "17 PATIENT COUNSELING INFORMATION; 5 WARNINGS AND PRECAUTIONS (5.1, 5.2)"
+ },
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)",
+  "2026-12-01 review: warning signs rewritten in patient words (removed infant, clinician-only and non-symptom items)"
+ ]
+}

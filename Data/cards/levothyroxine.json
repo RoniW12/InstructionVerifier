@@ -1,0 +1,214 @@
+{
+ "drug": "levothyroxine",
+ "class": "gi_thyroid_bone",
+ "status": "draft",
+ "note": "DRAFT from the openFDA label text by Claude. Check every value and source before use; values marked CHECK are not stated in the label.",
+ "label": {
+  "set_id": "0db62c57-d020-4ddb-b24a-ecb349ce3850",
+  "effective_time": "20261112",
+  "generic_name": "LEVOTHYROXINE SODIUM"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 25,
+    "unit": "mcg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 50,
+    "unit": "mcg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 75,
+    "unit": "mcg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 88,
+    "unit": "mcg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 100,
+    "unit": "mcg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 112,
+    "unit": "mcg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 125,
+    "unit": "mcg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "full replacement, typical adult",
+   "source": "CHECK: label gives weight-based and titration doses; fixed tablet strengths chosen",
+   "strength": {
+    "value": 100,
+    "unit": "mcg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "starting dose, elderly or heart disease",
+   "source": "CHECK: label gives weight-based and titration doses; fixed tablet strengths chosen",
+   "strength": {
+    "value": 25,
+    "unit": "mcg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "low starting dose",
+   "source": "CHECK: label gives weight-based and titration doses; fixed tablet strengths chosen",
+   "strength": {
+    "value": 50,
+    "unit": "mcg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "empty_stomach",
+    "before_meal"
+   ]
+  },
+  "source": "2 DOSAGE AND ADMINISTRATION; 2.1 Important Administration Instructions: Administer... on an empty stomach, one-half to one hour before breakfast; 17 PATIENT COUNSELING INFORMATION"
+ },
+ "administration": {
+  "value": {
+   "tags": [
+    "can_chew_or_crush"
+   ],
+   "notes": "Take as a single daily dose, preferably on an empty stomach one-half to one hour before breakfast. Pediatric patients who cannot swallow tablets may have the tablet freshly crushed, suspended in 5 to 10 mL water and given immediately; ensure full amount is ingested."
+  },
+  "source": "2.1 Important Administration Instructions; 17 PATIENT COUNSELING INFORMATION"
+ },
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "antacids",
+     "rule": "avoid",
+     "note": "May reduce absorption; do not take within 4 hours"
+    }
+   ]
+  },
+  "source": "2.1 Important Administration Instructions; 17 PATIENT COUNSELING INFORMATION; 7.1 Drugs That May Decrease T4 Absorption"
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "rapid or irregular heartbeat",
+      "chest pain",
+      "shortness of breath"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "leg cramps",
+      "tremors",
+      "nervousness",
+      "irritability",
+      "sleeplessness"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "vomiting",
+      "diarrhea",
+      "excessive sweating",
+      "heat intolerance",
+      "fever"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "hives or skin rash"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "17 PATIENT COUNSELING INFORMATION: Instruct patients to notify their healthcare provider if they experience symptoms including rapid or irregular heartbeat, chest pain, shortness of breath, leg cramps, headache, nervousness, irritability, sleeplessness, tremors, change in appetite, weight changes, vomiting, diarrhea, excessive sweating, heat intolerance, fever, changes in menstrual periods, hives or skin rash, or any other unusual medical event."
+ },
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "interactions: removed 3 items outside the vocabulary",
+  "missed_dose dropped: bad shape",
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)",
+  "2026-12-01 review: warning signs rewritten in patient words (removed infant, clinician-only and non-symptom items)"
+ ]
+}

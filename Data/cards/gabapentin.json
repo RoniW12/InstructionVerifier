@@ -1,0 +1,193 @@
+{
+ "drug": "gabapentin",
+ "class": "mental_health_neuro",
+ "status": "draft",
+ "note": "DRAFT from the provided FDA label text. Check every value and source before use.",
+ "label": {
+  "set_id": "09736975-2493-4dbc-bbe0-cc56a1fec53f",
+  "effective_time": "20260928",
+  "generic_name": "GABAPENTIN"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 100,
+    "unit": "mg"
+   },
+   "form": "capsule",
+   "source": "3 DOSAGE FORMS AND STRENGTHS; 16 HOW SUPPLIED/STORAGE AND HANDLING"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "epilepsy—starting dose (adult)",
+   "source": "2.2 Patients 12 Years of Age and Above: The starting dose is 300 mg three times a day",
+   "strength": {
+    "value": 300,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "capsule"
+   },
+   "frequency": {
+    "per_day": 3
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 Dosage for Epilepsy with Partial Onset Seizures"
+    }
+   ]
+  },
+  {
+   "name": "epilepsy—recommended maintenance (adult)",
+   "source": "2.2 The recommended maintenance dose is 300 mg to 600 mg three times a day",
+   "strength": {
+    "value": 600,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 3
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 Dosage for Epilepsy with Partial Onset Seizures"
+    }
+   ]
+  },
+  {
+   "name": "postherpetic neuralgia—titration to maintenance",
+   "source": "2.1 In adults with postherpetic neuralgia: Day 1 single 300 mg; Day 2 300 mg two times a day; Day 3 300 mg three times a day; dose can be titrated up as needed to 1800 mg/day",
+   "strength": {
+    "value": 300,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "capsule"
+   },
+   "frequency": {
+    "per_day": 3
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Dosage for Postherpetic Neuralgia"
+    }
+   ]
+  },
+  {
+   "name": "postherpetic neuralgia, 1800 mg a day",
+   "source": "postherpetic neuralgia: up to 1800 mg/day",
+   "strength": {
+    "value": 600,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 3
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food"
+   ]
+  },
+  "source": "2.5 Administration Information: Administer gabapentin capsules orally with or without food"
+ },
+ "administration": {
+  "value": {
+   "tags": [
+    "swallow_whole"
+   ]
+  },
+  "source": "2.5 Administration Information: Gabapentin capsules should be swallowed whole with water; 17 PATIENT COUNSELING INFORMATION"
+ },
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "antacids",
+     "rule": "avoid"
+    }
+   ]
+  },
+  "source": "7.3 Maalox® (aluminum hydroxide, magnesium hydroxide): mean bioavailability reduced ~20%; recommended that gabapentin be taken at least 2 hours following Maalox. 7.1 Opioids: respiratory depression and sedation reported with coadministration (see Warnings and Precautions)"
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "thoughts about suicide or dying",
+      "attempts to commit suicide",
+      "new or worse depression",
+      "new or worse anxiety",
+      "acting on dangerous impulses",
+      "other unusual changes in behavior or mood"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "skin rash",
+      "fever",
+      "swollen glands",
+      "yellowing of skin or eyes",
+      "unusual bruising or bleeding",
+      "severe fatigue or weakness",
+      "unexpected muscle pain",
+      "frequent infections"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "difficulty breathing",
+      "swelling of the face, lips, throat, or tongue",
+      "hypotension",
+      "wheezing"
+     ],
+     "action": "emergency_help"
+    },
+    {
+     "symptoms": [
+      "feel short of breath",
+      "very tired",
+      "dizziness",
+      "breathing slower than normal",
+      "confusion",
+      "headache"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "MEDICATION GUIDE and 5 WARNINGS AND PRECAUTIONS: Suicidal Thoughts, DRESS/Multiorgan hypersensitivity, Anaphylaxis and Angioedema, Respiratory Depression, Driving Impairment"
+ },
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "interactions: removed 1 items outside the vocabulary",
+  "missed_dose dropped: bad shape",
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)"
+ ]
+}

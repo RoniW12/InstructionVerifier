@@ -1,0 +1,198 @@
+{
+ "drug": "trazodone",
+ "class": "mental_health_neuro",
+ "status": "draft",
+ "note": "DRAFT from the openFDA label text by Claude. Check every value and source before use; values marked CHECK are not stated in the label.",
+ "label": {
+  "set_id": "295e92a9-bcb0-4d53-ba62-e30020e9834b",
+  "effective_time": "20261110",
+  "generic_name": "TRAZODONE HYDROCHLORIDE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 50,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 Dosage forms and strengths"
+  },
+  {
+   "strength": {
+    "value": 100,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 Dosage forms and strengths"
+  },
+  {
+   "strength": {
+    "value": 150,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 Dosage forms and strengths"
+  },
+  {
+   "strength": {
+    "value": 300,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 Dosage forms and strengths"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "initial dose, 150 mg a day divided (50 mg three times a day)",
+   "source": "2 DOSAGE AND ADMINISTRATION; 2.1 Dose Selection",
+   "strength": {
+    "value": 50,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 3
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Dose Selection"
+    }
+   ]
+  },
+  {
+   "name": "outpatient maximum 400 mg a day divided",
+   "source": "2 DOSAGE AND ADMINISTRATION: maximum dose 400 mg/day in divided doses",
+   "strength": {
+    "value": 100,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 4
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Dose Selection"
+    }
+   ]
+  },
+  {
+   "name": "inpatient maximum 600 mg a day divided",
+   "source": "2.1 Dose Selection: inpatients may be given up to 600 mg/day in divided doses",
+   "strength": {
+    "value": 150,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 4
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Dose Selection"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "after_meal"
+   ]
+  },
+  "source": "2 DOSAGE AND ADMINISTRATION; Medication Guide: take shortly after a meal or light snack"
+ },
+ "administration": {
+  "value": {
+   "tags": [
+    "swallow_whole",
+    "do_not_chew_or_crush"
+   ]
+  },
+  "source": "2 DOSAGE AND ADMINISTRATION; Medication Guide: swallow whole or break in half along score line; do not chew or crush"
+ },
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "alcohol",
+     "rule": "avoid"
+    },
+    {
+     "agent": "nsaids_or_aspirin",
+     "rule": "tell_doctor"
+    },
+    {
+     "agent": "blood_thinners",
+     "rule": "tell_doctor"
+    }
+   ]
+  },
+  "source": "Drug Interactions (7); Medication Guide; 2.4 Switching to or from MAOI"
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "new or worse suicidal thoughts or actions",
+      "sudden changes in mood or behavior",
+      "extreme increase in activity and talking (mania)"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "high fever",
+      "stiff muscles",
+      "sweating",
+      "fast heart beat",
+      "confusion"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "fainting or feeling lightheaded",
+      "irregular or fast heart beat"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "painful or prolonged penile erection (priapism)"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "unusual bruising or bleeding"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "Boxed Warning; Warnings and Precautions (5) including 5.1, 5.2, 5.3, 5.5, 5.6"
+ },
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "interactions: removed 2 items outside the vocabulary",
+  "missed_dose dropped: bad shape",
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)"
+ ]
+}

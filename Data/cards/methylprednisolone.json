@@ -1,0 +1,133 @@
+{
+ "drug": "methylprednisolone",
+ "class": "steroids_respiratory",
+ "status": "draft",
+ "note": "DRAFT from the provided label text. Check every value and source before use.",
+ "label": {
+  "set_id": "a14c4f76-6dd5-4c84-b6e5-e5abf19ab559",
+  "effective_time": "20260810",
+  "generic_name": "METHYLPREDNISOLONE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 4,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "HOW SUPPLIED"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "low initial dose",
+   "source": "DOSAGE AND ADMINISTRATION: initial dosage may vary from 4 mg to 48 mg per day",
+   "strength": {
+    "value": 4,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "DOSAGE AND ADMINISTRATION: dosage individualized; chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "moderate initial dose (example)",
+   "source": "DOSAGE AND ADMINISTRATION: initial dosage may vary from 4 mg to 48 mg per day",
+   "strength": {
+    "value": 16,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "DOSAGE AND ADMINISTRATION: dosage individualized; chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "higher initial dose (example)",
+   "source": "DOSAGE AND ADMINISTRATION: initial dosage may vary from 4 mg to 48 mg per day",
+   "strength": {
+    "value": 48,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "DOSAGE AND ADMINISTRATION: dosage individualized; chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "short high-dose course",
+   "source": "CHECK: replaced a 160 mg single-tablet draft",
+   "strength": {
+    "value": 32,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 7,
+     "source": "CHECK"
+    }
+   ]
+  }
+ ],
+ "food_timing": null,
+ "administration": null,
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "nsaids_or_aspirin",
+     "rule": "tell_doctor"
+    },
+    {
+     "agent": "blood_thinners",
+     "rule": "tell_doctor"
+    }
+   ]
+  },
+  "source": "DRUG INTERACTIONS: aspirin should be used cautiously in conjunction with corticosteroids; effect on oral anticoagulants is variable; monitor coagulation indices"
+ },
+ "warning_signs": null,
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "regimen 'multiple sclerosis, acute exacerbation (converted from prednisolone example)': removed durations the schema can't express (months/hours)",
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)"
+ ]
+}

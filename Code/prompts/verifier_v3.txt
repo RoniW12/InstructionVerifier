@@ -6,6 +6,7 @@ Yes/no extras are true ONLY when the text says them in words:
 - "no_double": true only if the text says not to take two doses / not to double up
 - "as_needed": true only if the text says to take it only when needed
 Otherwise leave them out. "For 14 days" alone is {{"kind": "days", "n": 14}}.
+"Long term", "ongoing", "keep taking it", "for good" mean {{"kind": "ongoing"}} (stated, not vague).
 Use "vague" when the wording gives no usable value, e.g. "around mealtimes", "be careful with alcohol",
 "some of them", "for a while". Do not turn vague wording into a tag or a number.
 "swallow_whole" only if the text says whole / not to chew or crush; a glass of water alone is "full_glass_of_water".

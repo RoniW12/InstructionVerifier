@@ -15,4 +15,11 @@ Allowed tags:
 Label sections:
 {sections}
 
+Rules for "regimens" (every regimen needs ALL of these keys, never null):
+- "strength" {{"value", "unit"}}, "dose_amount" {{"count", "form"}}, "frequency" (as in the example), "durations" (a non-empty list).
+- Make one regimen per common adult patient dose (2 to 5 regimens). Skip IV/injection-only, pediatric mg/kg and loading-dose-only regimens.
+- If the label gives no duration: chronic drugs use [{{"kind": "ongoing", "source": "chronic therapy"}}];
+  short-course drugs use the usual range stated anywhere in the label, or [{{"kind": "days", "n": 10, "source": "CHECK: not stated"}}].
+- Every regimen and every optional field needs a "source".
+
 Return JSON only: the card.

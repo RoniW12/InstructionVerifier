@@ -1,0 +1,98 @@
+{
+ "card": {
+  "drug": "acetaminophen",
+  "class": "pain",
+  "status": "draft",
+  "note": "DRAFT from the provided FDA label text. Check every value and source before use; values marked CHECK are not stated in the label.",
+  "label": {
+   "set_id": "05618d62-ebec-4d30-989d-999891977e0e",
+   "effective_time": "20261027",
+   "generic_name": "ACETAMINOPHEN"
+  },
+  "products": [],
+  "regimens": [
+   {
+    "name": "adult symptomatic relief (ages 12 and over)",
+    "source": "dosage_and_administration: take 2 tablets every 6 hours while symptoms last; do not take for more than 10 days",
+    "strength": {
+     "value": null,
+     "unit": null
+    },
+    "dose_amount": {
+     "count": 2,
+     "form": "tablet"
+    },
+    "frequency": {
+     "per_day": 4
+    },
+    "durations": [
+     {
+      "kind": "days",
+      "n": 10,
+      "source": "dosage_and_administration"
+     }
+    ]
+   }
+  ],
+  "food_timing": null,
+  "administration": null,
+  "interactions": {
+   "value": {
+    "items": [
+     {
+      "agent": "alcohol",
+      "rule": "avoid",
+      "source": "warnings: 3 or more alcoholic drinks every day while using this product increases risk of severe liver damage"
+     },
+     {
+      "agent": "blood_thinners",
+      "rule": "tell_doctor",
+      "source": "warnings: ask a doctor or pharmacist before use if you are taking the blood thinning drug warfarin"
+     }
+    ]
+   },
+   "source": "warnings"
+  },
+  "warning_signs": {
+   "value": {
+    "groups": [
+     {
+      "symptoms": [
+       "severe skin reddening",
+       "blisters",
+       "rash"
+      ],
+      "action": "stop_and_call_doctor_now"
+     },
+     {
+      "symptoms": [
+       "pain gets worse or lasts more than 10 days",
+       "fever gets worse or lasts more than 3 days",
+       "new symptoms occur",
+       "redness or swelling is present"
+      ],
+      "action": "call_doctor_now"
+     },
+     {
+      "symptoms": [
+       "signs of overdose (seek medical help or Poison Control Center right away)"
+      ],
+      "action": "call_doctor_now"
+     },
+     {
+      "symptoms": [
+       "liver-related problems (risk with over 4,000 mg acetaminophen per 24 hours or with heavy alcohol use)"
+      ],
+      "action": "call_doctor_now"
+     }
+    ]
+   },
+   "source": "warnings"
+  },
+  "missed_dose": null,
+  "max_daily": null
+ },
+ "errors": [
+  "sampler/operators fail: TypeError: float() argument must be a string or a real number, not 'NoneType'"
+ ]
+}

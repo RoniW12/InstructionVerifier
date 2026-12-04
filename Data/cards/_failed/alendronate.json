@@ -1,0 +1,215 @@
+{
+ "card": {
+  "drug": "alendronate",
+  "class": "gi_thyroid_bone",
+  "status": "draft",
+  "note": "DRAFT from the provided FDA label text. Check every value and source before use.",
+  "label": {
+   "set_id": "69f9c6f8-a8df-4ddf-8fb1-2768eb099ada",
+   "effective_time": "20261030",
+   "generic_name": "ALENDRONATE SODIUM"
+  },
+  "products": [
+   {
+    "strength": {
+     "value": 5,
+     "unit": "mg"
+    },
+    "form": "tablet",
+    "source": "3 DOSAGE FORMS AND STRENGTHS"
+   },
+   {
+    "strength": {
+     "value": 10,
+     "unit": "mg"
+    },
+    "form": "tablet",
+    "source": "3 DOSAGE FORMS AND STRENGTHS"
+   },
+   {
+    "strength": {
+     "value": 35,
+     "unit": "mg"
+    },
+    "form": "tablet",
+    "source": "3 DOSAGE FORMS AND STRENGTHS"
+   },
+   {
+    "strength": {
+     "value": 70,
+     "unit": "mg"
+    },
+    "form": "tablet",
+    "source": "3 DOSAGE FORMS AND STRENGTHS"
+   }
+  ],
+  "regimens": [
+   {
+    "name": "treatment of osteoporosis - daily",
+    "source": "2 DOSAGE AND ADMINISTRATION: 10 mg once daily (2.1, 2.3)",
+    "strength": {
+     "value": 10,
+     "unit": "mg"
+    },
+    "dose_amount": {
+     "count": 1,
+     "form": "tablet"
+    },
+    "frequency": {
+     "per_day": 1
+    },
+    "durations": [
+     {
+      "kind": "ongoing",
+      "source": "chronic therapy"
+     }
+    ]
+   },
+   {
+    "name": "treatment of osteoporosis - once weekly",
+    "source": "2 DOSAGE AND ADMINISTRATION: 70 mg once weekly (2.1, 2.3)",
+    "strength": {
+     "value": 70,
+     "unit": "mg"
+    },
+    "dose_amount": {
+     "count": 1,
+     "form": "tablet"
+    },
+    "frequency": {
+     "per_week": 1
+    },
+    "durations": [
+     {
+      "kind": "ongoing",
+      "source": "chronic therapy"
+     }
+    ]
+   },
+   {
+    "name": "prevention of osteoporosis - daily",
+    "source": "2 DOSAGE AND ADMINISTRATION: 5 mg once daily (2.2)",
+    "strength": {
+     "value": 5,
+     "unit": "mg"
+    },
+    "dose_amount": {
+     "count": 1,
+     "form": "tablet"
+    },
+    "frequency": {
+     "per_day": 1
+    },
+    "durations": [
+     {
+      "kind": "ongoing",
+      "source": "chronic therapy"
+     }
+    ]
+   },
+   {
+    "name": "prevention of osteoporosis - once weekly",
+    "source": "2 DOSAGE AND ADMINISTRATION: 35 mg once weekly (2.2)",
+    "strength": {
+     "value": 35,
+     "unit": "mg"
+    },
+    "dose_amount": {
+     "count": 1,
+     "form": "tablet"
+    },
+    "frequency": {
+     "per_week": 1
+    },
+    "durations": [
+     {
+      "kind": "ongoing",
+      "source": "chronic therapy"
+     }
+    ]
+   }
+  ],
+  "food_timing": {
+   "value": {
+    "tags": [
+     "before_meal"
+    ]
+   },
+   "source": "Medication Guide; 2.6: take at least 30 minutes before the first food, beverage, or medication of the day; Medication Guide: take after you get up and before taking your first food"
+  },
+  "administration": {
+   "value": {
+    "tags": [
+     "swallow_whole",
+     "do_not_chew_or_crush",
+     "full_glass_of_water",
+     "stay_upright_30_min"
+    ]
+   },
+   "source": "Medication Guide; 2.6 Important Administration Instructions: swallow with a full glass (6-8 ounces) of plain water, do not chew or suck, do not lie down for at least 30 minutes"
+  },
+  "interactions": {
+   "value": {
+    "items": [
+     {
+      "agent": "antacids",
+      "rule": "avoid"
+     },
+     {
+      "agent": "nsaids_or_aspirin",
+      "rule": "tell_doctor"
+     }
+    ]
+   },
+   "source": "7 DRUG INTERACTIONS (7.1, 7.2, 7.3): Calcium supplements, antacids, or oral medications containing multivalent cations interfere with absorption; use caution with aspirin/NSAIDs"
+  },
+  "warning_signs": {
+   "value": {
+    "groups": [
+     {
+      "symptoms": [
+       "chest pain",
+       "new or worsening heartburn",
+       "trouble or pain when swallowing",
+       "dysphagia",
+       "odynophagia",
+       "retrosternal pain"
+      ],
+      "action": "stop_and_call_doctor_now"
+     },
+     {
+      "symptoms": [
+       "spasms, twitches, or cramps in your muscles",
+       "numbness or tingling in your fingers, toes, or around your mouth"
+      ],
+      "action": "stop_and_call_doctor_now"
+     },
+     {
+      "symptoms": [
+       "new thigh, hip, or groin pain"
+      ],
+      "action": "call_doctor_now"
+     },
+     {
+      "symptoms": [
+       "jaw pain, swelling, or non-healing sores in the mouth"
+      ],
+      "action": "call_doctor_now"
+     }
+    ]
+   },
+   "source": "Medication Guide; 5 WARNINGS AND PRECAUTIONS (5.1, 5.2, 5.4, 5.5)"
+  },
+  "missed_dose": {
+   "value": {
+    "tag": "take_when_remembered_skip_if_close",
+    "no_double": true
+   },
+   "source": "2.8 Administration Instructions for Missed Doses: if a once-weekly dose is missed, take one dose the morning after you remember; do not take two doses on the same day"
+  },
+  "max_daily": null
+ },
+ "errors": [
+  "sampler/operators fail: KeyError: 'every_hours'"
+ ]
+}

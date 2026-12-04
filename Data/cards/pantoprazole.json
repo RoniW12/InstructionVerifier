@@ -1,0 +1,189 @@
+{
+ "drug": "pantoprazole",
+ "class": "gi_thyroid_bone",
+ "status": "draft",
+ "note": "DRAFT from the openFDA label text. Check every value and source before use; values marked CHECK are not stated in the label.",
+ "label": {
+  "set_id": "6229247e-ee15-466e-a8ac-adcd646b738d",
+  "effective_time": "20261106",
+  "generic_name": "PANTOPRAZOLE SODIUM"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 20,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 40,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "short-term treatment of erosive esophagitis (adults)",
+   "source": "2 DOSAGE AND ADMINISTRATION Table 1: Adults 40 mg Once Daily for up to 8 wks",
+   "strength": {
+    "value": 40,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "weeks",
+     "n": 8,
+     "source": "2 DOSAGE AND ADMINISTRATION Table 1"
+    }
+   ]
+  },
+  {
+   "name": "maintenance of healing of erosive esophagitis (adults)",
+   "source": "2 DOSAGE AND ADMINISTRATION Table 1: Adults 40 mg Once daily",
+   "strength": {
+    "value": 40,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2 DOSAGE AND ADMINISTRATION Table 1"
+    }
+   ]
+  },
+  {
+   "name": "pathological hypersecretory conditions (including Zollinger-Ellison syndrome)",
+   "source": "2 DOSAGE AND ADMINISTRATION Table 1: Adults 40 mg Twice Daily",
+   "strength": {
+    "value": 40,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2 DOSAGE AND ADMINISTRATION Table 1"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food"
+   ]
+  },
+  "source": "2.2 Administration Instructions; Medication Guide: Swallow pantoprazole sodium delayed-release tablets whole, with or without food"
+ },
+ "administration": {
+  "value": {
+   "tags": [
+    "swallow_whole",
+    "do_not_chew_or_crush"
+   ]
+  },
+  "source": "2.2 Administration Instructions; 17 PATIENT COUNSELING INFORMATION: Do not split, crush, or chew; Swallow whole"
+ },
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "antacids",
+     "rule": "ok"
+    },
+    {
+     "agent": "blood_thinners",
+     "rule": "tell_doctor"
+    }
+   ]
+  },
+  "source": "2.2 Administration Instructions (antacids ok); 7 DRUG INTERACTIONS (warfarin interaction — monitor INR)"
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "decrease in the amount you urinate",
+      "blood in the urine"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "watery stools",
+      "stomach pain that does not go away",
+      "fever"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "new or worsening joint pain",
+      "rash on cheeks or arms that gets worse in the sun"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "blistering, peeling or other severe skin reactions"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "fracture of hip, wrist, or spine"
+     ],
+     "action": "call_doctor_soon"
+    },
+    {
+     "symptoms": [
+      "seizures",
+      "dizziness",
+      "irregular heartbeat",
+      "muscle aches or weakness",
+      "spasms of hands, feet or voice"
+     ],
+     "action": "call_doctor_soon"
+    }
+   ]
+  },
+  "source": "Medication Guide; 5 WARNINGS AND PRECAUTIONS (acute tubulointerstitial nephritis, C. difficile-associated diarrhea, lupus, severe cutaneous adverse reactions, bone fracture, hypomagnesemia)"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "take_when_remembered_skip_if_close",
+   "no_double": true
+  },
+  "source": "2.2 Administration Instructions; Medication Guide: If you miss a dose, take it as soon as possible. If it is almost time for your next dose, do not take the missed dose. Do not take 2 doses at the same time."
+ },
+ "max_daily": null,
+ "cleanup": [
+  "2026-12-01 review: warning signs rewritten in patient words (removed infant, clinician-only and non-symptom items)"
+ ]
+}

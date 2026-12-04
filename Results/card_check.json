@@ -1,0 +1,264 @@
+[
+ {
+  "drug": "amoxicillin",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "amoxicillin-clavulanate",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "azithromycin",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "ciprofloxacin",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "doxycycline",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "lisinopril",
+  "errors": [],
+  "warnings": [
+   "only 1 optional fields: ['warning_signs']"
+  ],
+  "status": "draft"
+ },
+ {
+  "drug": "amlodipine",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "metoprolol",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "atorvastatin",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "furosemide",
+  "errors": [],
+  "warnings": [
+   "only 1 optional fields: ['warning_signs']"
+  ],
+  "status": "draft"
+ },
+ {
+  "drug": "metformin",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "glipizide",
+  "errors": [],
+  "warnings": [
+   "only 2 optional fields: ['food_timing', 'interactions']"
+  ],
+  "status": "draft"
+ },
+ {
+  "drug": "glimepiride",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "empagliflozin",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "sitagliptin",
+  "errors": [],
+  "warnings": [
+   "only 2 optional fields: ['food_timing', 'warning_signs']"
+  ],
+  "status": "draft"
+ },
+ {
+  "drug": "ibuprofen",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "naproxen",
+  "errors": [],
+  "warnings": [
+   "only 2 optional fields: ['interactions', 'warning_signs']"
+  ],
+  "status": "draft"
+ },
+ {
+  "drug": "oxycodone",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "tramadol",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "acetaminophen",
+  "errors": [
+   "no card"
+  ],
+  "warnings": []
+ },
+ {
+  "drug": "omeprazole",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "pantoprazole",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "ondansetron",
+  "errors": [],
+  "warnings": [
+   "only 1 optional fields: ['warning_signs']"
+  ],
+  "status": "draft"
+ },
+ {
+  "drug": "levothyroxine",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "alendronate",
+  "errors": [
+   "no card"
+  ],
+  "warnings": []
+ },
+ {
+  "drug": "sertraline",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "escitalopram",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "gabapentin",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "trazodone",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "levetiracetam",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "warfarin",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "apixaban",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "rivaroxaban",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "dabigatran",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "clopidogrel",
+  "errors": [],
+  "warnings": [
+   "only 2 optional fields: ['warning_signs', 'missed_dose']"
+  ],
+  "status": "draft"
+ },
+ {
+  "drug": "prednisone",
+  "errors": [],
+  "warnings": [
+   "only 2 optional fields: ['food_timing', 'warning_signs']"
+  ],
+  "status": "draft"
+ },
+ {
+  "drug": "methylprednisolone",
+  "errors": [],
+  "warnings": [
+   "only 1 optional fields: ['interactions']"
+  ],
+  "status": "draft"
+ },
+ {
+  "drug": "montelukast",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ },
+ {
+  "drug": "cetirizine",
+  "errors": [],
+  "warnings": [
+   "only 1 optional fields: ['food_timing']"
+  ],
+  "status": "draft"
+ },
+ {
+  "drug": "benzonatate",
+  "errors": [],
+  "warnings": [],
+  "status": "draft"
+ }
+]

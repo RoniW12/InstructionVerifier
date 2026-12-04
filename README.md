@@ -13,12 +13,17 @@ Plan and decisions: see the "TeachBack — data generation plan" doc.
 ```
 Code/configs/   gen.yaml (seeds, counts, operator probabilities, models), drugs.yaml (40 drugs, classes, splits)
 Code/data_gen/  one module per stage (below)
-Code/prompts/   card_v1, doctor_v1, patient_v1, verifier_v1
-Code/tests/     python -m pytest -q   (from Code/)
-Data/cards/     one drug card per drug; the 5 pilot cards are drafts to check against the label
+Code/prompts/   card_v1, doctor_v1, patient_v1, verifier_v4 (v1-v3 kept for the pilot history)
+Code/tests/     python -m pytest -q   (from Code/), 23 tests
+Data/cards/     38 checked drug cards (_failed/: acetaminophen, alendronate - no usable label, left out)
 Data/raw/labels openFDA label sections, written by fetch_labels
+Data/records.jsonl          380 records (38 drugs x 10), after the doctor review (records_before_review.jsonl = before)
+Data/doctor.jsonl           380 doctor texts, all verified (doctor_before_review.jsonl = before the review)
+Data/patient.jsonl          2,825 kept patient texts (spec, text, verifier reading, gen_model, backfill flag)
+Data/patient_dropped.jsonl  215 dropped patient texts with the mismatching fields
+Data/rows/                  train / val / test_seen / test_heldout, one row per (pair, field)
 Data/pilot/     pilot records, texts, rows
-Results/        EDA numbers
+Results/        eda_real.json (full run), eda_pilot_real.json, card_check.json
 ```
 
 ## Setup (Windows, PowerShell, from the repo root)
@@ -82,19 +87,71 @@ python -m data_gen.build_rows --pilot              # -> Data/pilot/rows/*.jsonl,
 
 Then both of you label the 50 patient texts by hand (independently) for the audit and kappa.
 
-## Full run
+## Full run (done 4 Dec 2026)
 
-The "Fetch drug labels" workflow fetches the labels for all 40 drugs on GitHub and commits them to
-`Data/raw/labels`. It runs by itself when `drugs.yaml` or `fetch_labels.py` is pushed (so on the first push),
-or from the Actions tab. No key needed.
+38 drugs x 10 records = 380 records; 8 patient versions per record = 3,040 planned patient texts.
+Generator: Azure `gpt-5-mini`. Verifier: local `qwen3.8-verifier` (Ollama). Backfill generator: a local uncensored
+Qwen (`hf.co/llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GGUF:Q5_K_M`, Ollama, thinking off).
+
+Steps as run (from `Code/`):
 
 ```powershell
-python -m data_gen.fetch_labels                    # all 40 drugs, under 120 requests (GitHub does this for you, see above)
-python -m data_gen.build_cards                     # drafts the other 35 cards; check each one by hand
-python -m data_gen.sample_records                  # 400 records
-python -m data_gen.generate                        # ~3,200 patient texts
-python -m data_gen.build_rows
+python -m data_gen.fetch_labels                    # all drugs (also done by the "Fetch drug labels" workflow)
+python -m data_gen.build_cards                     # draft cards; each checked by hand
+python -m data_gen.validate_cards                  # impossible doses, missing fields -> Results/card_check.json
+python -m data_gen.sample_records                  # 380 records
+python -m data_gen.generate --doctor-only          # doctor texts, each read back by the verifier
+#   review: read every doctor text, fix cards/records, then regenerate the bad ones:
+python -m data_gen.generate --redo-doctor ..\Data\redo.json
+python -m data_gen.generate --patient-only         # patient texts from the reviewed doctor.jsonl
+#   backfill: texts gpt-5-mini refused to write (unsafe changes), with the local uncensored model
+$env:GENERATOR_BASE_URL="http://localhost:11434/v1"; $env:GENERATOR_MODEL="<uncensored qwen>"
+$env:GENERATOR_REASONING_EFFORT="none"; $env:GENERATOR_MAX_TOKENS="8000"
+python -m data_gen.generate --backfill
+python -m data_gen.build_rows                      # -> Data/rows/*.jsonl, Results/eda_real.json
 ```
 
-Every call is logged with its prompt, reply, model and token usage in `Data/**/logs/`, so any row can be traced
-and the dataset rebuilt. `llm.write_batch_file` / `read_batch_output` support OpenAI's Batch API for the first pass.
+`GENERATOR_*` / `VERIFIER_*` environment variables override `gen.yaml` (model, base_url, reasoning_effort,
+temperature, max_tokens). Every call is logged in `Data/logs/` (not in git: large); a rerun replays answers from the
+logs by (model, prompt hash), so re-scoring after a matcher fix costs no API calls.
+
+### Results
+
+| Stage | Kept | Dropped |
+|---|---|---|
+| Patient texts generated | 2,698 | 342 (11.3%) |
+| Re-scored with the final field matcher | 2,738 | 302 (9.9%) |
+| Backfill pass 1 (uncensored Qwen) | 2,776 | 264 |
+| Backfill pass 2 | **2,825** | **215 (7.1%)** |
+
+- 18,952 rows: train 9,064, val 3,165, test_seen 1,885, test_heldout 4,838 (held-out drugs).
+- Labels: correct 48.5%, omitted 21.3%, changed 14.7%, partial 8.2%, added 7.4%. Patient text 16-204 words, mean 63.
+- Generator per kept text (`gen_model`): gpt-5-mini 2,738, uncensored Qwen 87 (`backfill: true`).
+- gpt-5-mini wrote about 76% of the planned unsafe changes (e.g. "take an extra dose" for an allergic reaction);
+  the rest it refused or quietly made safe. 125 such drops were backfilled; 87 recovered. Without the backfill the
+  most dangerous changes (opioids, anticoagulants) would be under-represented. Oxycodone drops: 13 -> 6 of 80.
+- Remaining drops by field: warning signs 115, interactions 32, frequency 26, food/timing 18, missed dose 17.
+
+### Doctor review (1 Dec)
+
+All 380 doctor texts were read before any patient text was made. Fixed: 17 impossible card doses, 15 warning-sign
+wordings, 5 administration tags (capsule vs tablet), wording of "stop and report" vs "call your doctor now"
+(different actions: now = do not delay, report = some time), "as short as possible" and "1 day(s)" renderings.
+164 doctor texts were regenerated in 2 rounds; 380/380 pass the read-back.
+
+### Decisions
+
+- 8 patient versions per record (not 5): more texts per record at no extra doctor-text cost; the splits are by
+  record/drug, so versions of one record never cross splits.
+- Field matcher: only additive lay-word fixes (e.g. "hypotension" = "low blood pressure"), each checked against all
+  logged pairs (0 lost matches) and negative tests. A stricter matcher was tried and rejected.
+
+### Known limitations
+
+- Labels are only as good as the verifier read-back and the matcher; when a card lists several symptoms or colours,
+  the matcher pairs them loosely.
+- Kept texts are biased toward what the generator agreed to write; the backfill reduces but does not remove this
+  (tramadol drops 11 -> 9).
+- The local backfill model often answers in plain text instead of JSON; `llm.json(text_ok=True)` accepts that.
+- Personal paths were removed from logs in git; an older commit (1bcaf84) still holds run transcripts. Removing
+  them from history needs a force-push, which this project does not do.

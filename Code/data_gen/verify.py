@@ -11,7 +11,7 @@ from .schema import (ACTIONS, ADMIN, AGENTS, FIELD_DOCS, FIELDS, FOOD, MISSED, R
 
 
 def verifier_prompt(text: str) -> str:
-    return prompt("verifier_v3.txt").format(
+    return prompt("verifier_v4.txt").format(
         field_docs="\n".join(f"- {f}: {FIELD_DOCS[f]}" for f in FIELDS),
         food_tags=", ".join(FOOD), admin_tags=", ".join(ADMIN), agents=", ".join(AGENTS),
         rules=", ".join(RULES), actions=", ".join(ACTIONS), missed_tags=", ".join(MISSED),

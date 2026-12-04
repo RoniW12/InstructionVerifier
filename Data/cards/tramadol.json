@@ -1,0 +1,158 @@
+{
+ "drug": "tramadol",
+ "class": "pain",
+ "status": "draft",
+ "note": "DRAFT from the openFDA label text. Check every value and source before use; values marked CHECK are not stated in the label.",
+ "label": {
+  "set_id": "16053b28-c759-4914-93e6-2de0afe72445",
+  "effective_time": "20260702",
+  "generic_name": "TRAMADOL HYDROCHLORIDE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 100,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "initial dose",
+   "source": "2.3 Initial Dosage: The initial dose of tramadol hydrochloride extended-release tablets is 100 mg once daily.",
+   "strength": {
+    "value": 100,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.3 Initial Dosage"
+    }
+   ]
+  },
+  {
+   "name": "titration example 200 mg",
+   "source": "2.4 Titration and Maintenance: Individually titrate by 100 mg every five days",
+   "strength": {
+    "value": 200,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.4 Titration and Maintenance"
+    }
+   ]
+  },
+  {
+   "name": "maximum daily dose 300 mg",
+   "source": "2.4 Titration and Maintenance: Do not exceed a daily dose of 300 mg",
+   "strength": {
+    "value": 300,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.4 Titration and Maintenance"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food"
+   ]
+  },
+  "source": "2 DOSAGE AND ADMINISTRATION: Tramadol hydrochloride extended-release tablets may be taken without regard to food; take in a consistent manner"
+ },
+ "administration": {
+  "value": {
+   "tags": [
+    "swallow_whole",
+    "do_not_chew_or_crush",
+    "full_glass_of_water"
+   ]
+  },
+  "source": "2.1 Important Dosage and Administration Instructions; 17 PATIENT COUNSELING INFORMATION: Swallow tablets whole and take with liquid; do not cut, break, chew, crush, dissolve, snort, or inject"
+ },
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "alcohol",
+     "rule": "avoid"
+    }
+   ]
+  },
+  "source": "Medication Guide / 17 PATIENT COUNSELING INFORMATION: Do not drink alcohol; concomitant use with alcohol and other CNS depressants can cause severe drowsiness, breathing problems, coma, and death"
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "trouble breathing",
+      "shortness of breath",
+      "extreme drowsiness",
+      "light-headedness when changing positions",
+      "feeling faint"
+     ],
+     "action": "call_doctor_or_911"
+    },
+    {
+     "symptoms": [
+      "fast heartbeat",
+      "chest pain",
+      "swelling of face, tongue, or throat"
+     ],
+     "action": "call_doctor_or_911"
+    },
+    {
+     "symptoms": [
+      "seizure"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "Medication Guide: Get emergency help or call 911 for overdose; call your healthcare provider for severe side effects; listed emergency signs in Medication Guide"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "skip_take_next",
+   "no_double": true
+  },
+  "source": "Medication Guide: If you miss a dose, take your next dose at your usual time."
+ },
+ "max_daily": null,
+ "cleanup": [
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)"
+ ]
+}

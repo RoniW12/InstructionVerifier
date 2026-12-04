@@ -1,0 +1,166 @@
+{
+ "drug": "escitalopram",
+ "class": "mental_health_neuro",
+ "status": "draft",
+ "note": "DRAFT from the openFDA label text by Claude. Check every value and source before use; values marked CHECK are not stated in the label.",
+ "label": {
+  "set_id": "253e8d6c-0c6a-4fa4-83fc-5cfbf4b08c0a",
+  "effective_time": "20261009",
+  "generic_name": "ESCITALOPRAM"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 Dosage forms and strengths"
+  },
+  {
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 Dosage forms and strengths"
+  },
+  {
+   "strength": {
+    "value": 20,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 Dosage forms and strengths"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "usual adult dose",
+   "source": "2.1: recommended dose 10 mg once daily",
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "maximum adult dose",
+   "source": "2.1: maximum recommended dosage 20 mg once daily",
+   "strength": {
+    "value": 20,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "elderly or hepatic impairment recommended dose",
+   "source": "2.5: recommended dosage for most elderly patients and patients with hepatic impairment is 10 mg once daily",
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.5"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food",
+    "in_the_morning"
+   ]
+  },
+  "source": "Medication Guide; 2.3 Administration Information: \"Take ... in the morning or the evening. Take ... with or without food.\""
+ },
+ "administration": null,
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "alcohol",
+     "rule": "avoid"
+    },
+    {
+     "agent": "nsaids_or_aspirin",
+     "rule": "tell_doctor"
+    },
+    {
+     "agent": "blood_thinners",
+     "rule": "tell_doctor"
+    }
+   ]
+  },
+  "source": "Medication Guide; Drug Interactions (7): alcohol discouraged (Information for Patients, 17); increased bleeding risk with NSAIDs/aspirin/warfarin (7, 17)"
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "new or sudden changes in mood",
+      "new or sudden changes in behavior",
+      "new or sudden changes in thoughts or feelings",
+      "suicidal thoughts or actions"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "signs of serotonin syndrome such as severe agitation, hallucinations, rapid heartbeat, high or low blood pressure, increased body temperature, overactive reflexes, loss of coordination, nausea, vomiting, diarrhea"
+     ],
+     "action": "call_doctor_or_911"
+    },
+    {
+     "symptoms": [
+      "bleeding (easy bruising, unusual bleeding)"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "Medication Guide; Patient Counseling Information (17); Warnings and Precautions (5)"
+ },
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "administration dropped: bad shape",
+  "missed_dose dropped: bad shape",
+  "max_daily dropped: bad shape"
+ ]
+}
