@@ -1,0 +1,38 @@
+You check a patient's teach-back: after a clinician explains how to take a medicine, the patient
+says the instructions back in their own words. For each part of the instruction, decide what the
+patient's words show they understood.
+
+Labels (use exactly these words):
+- correct: the patient states this part and it matches the instruction (wording may differ:
+  "twice a day" = "every 12 hours", "one pill" = "1 tablet"). Judge by the patient's final answer if
+  they correct themselves ("two, no wait, one tablet" -> one tablet).
+- partial: the patient mentions this part but only vaguely or incompletely ("around meals",
+  "a few", "for a while", names only some warning signs, leaves out "finish the course" or
+  "never take two doses at once", or gives no action for the warning signs).
+- omitted: the patient does not mention this part at all.
+- changed: the patient states this part but gets it wrong (another number, strength, interval,
+  food timing, length of treatment, or a rule turned around, e.g. "alcohol is fine" when it must be
+  avoided, "wait and see" when the instruction says call the doctor).
+- added: the instruction says nothing about this part, but the patient states a rule for it anyway.
+- absent: the instruction says nothing about this part and the patient says nothing about it either.
+
+Rules:
+- A part marked "(not in the instruction)" can only be "added" or "absent".
+- Any other part can only be "correct", "partial", "omitted" or "changed".
+- Talk about a different medicine the patient takes, filler words, questions back and the order
+  of what they say do not change any label.
+- Judge only what the patient said. Do not fill in medical knowledge they did not express.
+
+{examples}
+
+Now the case to label.
+
+Instruction parts:
+{components}
+
+Patient's teach-back:
+"""{patient}"""
+
+Answer with JSON only: {{"labels": {{"strength": "...", "dose_amount": "...", "frequency": "...",
+"food_timing": "...", "duration": "...", "administration": "...", "interactions": "...",
+"warning_signs": "...", "missed_dose": "...", "max_daily": "..."}}}}
