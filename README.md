@@ -13,8 +13,10 @@ Plan and decisions: see the "TeachBack — data generation plan" doc.
 ```
 Code/configs/   gen.yaml (seeds, counts, operator probabilities, models), drugs.yaml (40 drugs, classes, splits)
 Code/data_gen/  one module per stage (below)
-Code/prompts/   card_v1, doctor_v1, patient_v1, verifier_v4 (v1-v3 kept for the pilot history)
-Code/tests/     python -m pytest -q   (from Code/), 23 tests
+Code/prompts/   card_v1, doctor_v1, patient_v1, verifier_v4 (v1-v3 kept for the pilot history), judge_v1 (E1)
+Code/teachback/ safety score, metrics, evaluation, baselines E0-E2, fine-tuning E3a/E3b (see "Models and evaluation")
+Code/human_set/ role-play cards, annotation sheets, kappa and adjudication (GUIDELINES.md)
+Code/tests/     python -m pytest -q   (from Code/), 32 tests
 Data/cards/     38 checked drug cards (_failed/: acetaminophen, alendronate - no usable label, left out)
 Data/raw/labels openFDA label sections, written by fetch_labels
 Data/records.jsonl          380 records (38 drugs x 10), after the doctor review (records_before_review.jsonl = before)
@@ -24,6 +26,9 @@ Data/patient_dropped.jsonl  215 dropped patient texts with the mismatching field
 Data/rows/                  train / val / test_seen / test_heldout, one row per (pair, field)
 Data/pilot/     pilot records, texts, rows
 Results/        eda_real.json (full run), eda_pilot_real.json, card_check.json
+Results/predictions/<exp>/<split>.jsonl   one prediction per row;  Results/eval/<exp>/<split>.json  all metrics
+Results/eval/summary.md     table over all experiments (python -m teachback.report)
+Visuals/        figures for the slides (per-field F1, confusion matrices, safety KPIs, gold score distribution)
 ```
 
 ## Setup (Windows, PowerShell, from the repo root)
@@ -50,7 +55,7 @@ Models (`Code/configs/gen.yaml`):
   `ollama pull qwen3.8:27b`, then a file `Modelfile` with the two lines `FROM qwen3.8:27b` and `PARAMETER num_ctx 12288`,
   then `ollama create qwen3.8-verifier -f Modelfile`.
 - Check both: `python -m data_gen.check_models generator verifier` (from `Code/`).
-- The B1/B2 judge (later) is Gemini, a third family.
+- The E1 judge is Gemini, a third family: `GEMINI_API_KEY` in `.env`, model in `Code/configs/eval.yaml`.
 
 ## Run the pilot on GitHub Actions
 
@@ -155,3 +160,69 @@ wordings, 5 administration tags (capsule vs tablet), wording of "stop and report
 - The local backfill model often answers in plain text instead of JSON; `llm.json(text_ok=True)` accepts that.
 - Personal paths were removed from logs in git; an older commit (1bcaf84) still holds run transcripts. Removing
   them from history needs a force-push, which this project does not do.
+
+## Models and evaluation
+
+Everything below runs from `Code/`. Settings: `Code/configs/eval.yaml`.
+
+```powershell
+python -m teachback.baselines.e0_overlap                       # E0 word overlap (seconds, no model)
+python -m teachback.baselines.e1_judge --splits val --limit 300 # E1 Gemini judge on a subset first (cost check)
+python -m teachback.baselines.e1_judge                         # E1 on val + both tests (~1,500 calls)
+pip install torch transformers accelerate                      # for E2 and E3
+python -m teachback.baselines.e2_nli                           # E2 zero-shot NLI (CPU ok, ~30 min)
+python -m teachback.finetune --exp e3a                         # E3a DeBERTa-v3 from an NLI checkpoint, 3 seeds (GPU)
+python -m teachback.finetune --exp e3b                         # E3b ModernBERT-base, 3 seeds (GPU)
+python -m teachback.evaluate --exp e0 e1 e2 e3a_s13 e3a_s42 e3a_s2026 --sensitivity
+python -m teachback.report                                     # Results/eval/summary.md + Visuals/*.png
+python -m teachback.error_analysis --exp e0 e2 --split test_seen # errors grouped by cause, random examples
+```
+
+**Rows.** One decision per (patient text, field). The model sees the field, the doctor's value for it
+(`component`, rendered from the record) and the patient's words. `Data/rows` has a row for an empty field only
+when the patient invented a rule there, so every empty-field row there is `added`, a free answer for any
+model that sees the component. `teachback/data.py` therefore adds the 9,298 *absent* rows (empty field, not
+mentioned; the verifier confirmed each), and models choose among 6 labels. Macro-F1 is still reported on the
+original 5-label rows (comparable with the data slides); added-vs-absent is reported separately.
+
+**Safety score** (`teachback/scoring.py`, the proposal's rule): category weights (dose .25, timing .20,
+interactions .20, warning signs .15, duration .10, administration .05, missed dose .05) split over the fields
+present and renormalised; credit correct 1 / partial .5 / omitted 0 / changed -.5; caps: a critical field
+changed => S <= 40, critical omitted/partial => S <= 84; bands >= 85 understood, 50-84 clarify, < 50 re-teach.
+Critical fields: strength, dose amount, max per day, warning signs, interactions. `added` is not in the proposal:
+here it counts as a wrong belief on one more component of its category, and does not trigger a cap. The tests
+reproduce the proposal's worked examples (57; 62.5 capped to 40; omitted critical capped at 84).
+
+**Metrics** (`teachback/metrics.py`): macro-F1 (overall and per field, with a 95% bootstrap interval over
+records); *dangerous miss rate*, the share of dangerous errors (a critical field changed, or a dangerous
+operator such as x10, double_up, wrong_action, rule_flip) that the model does not flag as changed/added;
+*omission miss rate*, critical fields the patient left out that the model calls correct/partial;
+*over-flag rate*, correct fields called changed/added; score Spearman, MAE and QWK on the three bands;
+robustness (texts of one record with the same labels should score the same); weight sensitivity
+(category weights +-20%, 200 draws); accuracy by noise, style, generator and operator for error analysis.
+
+### E0 results (word overlap, thresholds tuned on train)
+
+| Split | Macro-F1 (95% CI) | F1 correct / partial / omitted / changed / added | Dangerous miss | Over-flag | Score Spearman | Band QWK |
+|---|---|---|---|---|---|---|
+| val | 0.579 (0.561-0.594) | .81 / .11 / .69 / .36 / .93 | 0.386 | 0.089 | 0.571 | 0.464 |
+| test_seen | 0.583 (0.563-0.603) | .82 / .09 / .71 / .38 / .92 | 0.340 | 0.052 | 0.546 | 0.431 |
+| test_heldout | 0.567 (0.556-0.578) | .81 / .07 / .70 / .32 / .94 | 0.420 | 0.076 | 0.547 | 0.473 |
+
+Word overlap finds what was said (correct, omitted) but not *how* it was said: partial and changed are near
+chance, and 34-42% of the dangerous errors go unflagged. That is the gap E1-E3 have to close.
+Gold scores: 62-66% of synthetic texts fall in "re-teach" and about 80% hit a cap (by design, 55% of fields
+are edited), so band metrics on synthetic data are dominated by the re-teach band; the human set will differ.
+Weight sensitivity (test_seen, category weights +-20%, 200 draws): gold score ranks barely move (Spearman
+0.988-0.999) and 96-99% of texts keep their band, so conclusions do not hinge on the exact weights.
+
+### Human set
+
+See `Code/human_set/GUIDELINES.md`: 150 role-played texts on test drugs (3 personas x 50 records) and 50
+synthetic texts with hidden labels, each labelled by two annotators; Cohen's kappa, adjudication, and the
+result becomes a fourth test set (`--rows-dir Data/human/rows --splits human`).
+
+### Not run here
+
+E1 needs a Gemini key; E2/E3 need the Hugging Face models (and a GPU for E3). The code paths were tested with a
+mock judge and with a tiny local model (E2 scoring, E3 training with early stopping and checkpoint reload).

@@ -1,0 +1,72 @@
+# Safety score, metrics and baseline settings. The score rule follows the proposal (backup slide 7).
+# Weights, credits, caps and thresholds are hypotheses: change them here, and run
+#   python -m teachback.evaluate --sensitivity
+# to see how much the results move.
+
+score:
+  # proposal category -> base weight (sums to 1.0)
+  category_weights:
+    dose: 0.25
+    timing: 0.20
+    interactions: 0.20
+    warning_signs: 0.15
+    duration: 0.10
+    administration: 0.05
+    missed_dose: 0.05
+  # our 10 fields -> proposal categories. A category's weight is split equally among its fields
+  # that the instruction contains, then renormalised over the categories present.
+  field_category:
+    strength: dose
+    dose_amount: dose
+    max_daily: dose
+    frequency: timing
+    food_timing: timing
+    duration: duration
+    administration: administration
+    interactions: interactions
+    warning_signs: warning_signs
+    missed_dose: missed_dose
+  credit:            # D / P / O / C in the proposal
+    correct: 1.0
+    partial: 0.5
+    omitted: 0.0
+    changed: -0.5
+  # `added` (a rule the doctor never gave) is not in the proposal. Hypothesis: it counts as a wrong
+  # belief (credit `changed`) on an extra component of its category, with that category's base weight.
+  added_counts_as: changed
+  critical_fields: [strength, dose_amount, max_daily, warning_signs, interactions]
+  cap_critical_wrong: 40      # a critical field changed/added  => S <= 40
+  cap_critical_unsure: 84     # a critical field omitted/partial => S <= 84
+  bands:                      # S >= understood -> understood; S >= clarify -> clarify; else re-teach
+    understood: 85
+    clarify: 50
+
+# A gold `changed`/`added` row is a *dangerous error* when its field is critical or its operator is here.
+dangerous_operators: [x10, div10, other_strength, count, double_up, wrong_action, rule_flip, no_limit,
+                      double_limit, until_feel_better, admin_negate, add_missed]
+
+judge:                        # E1 - a third model family (generator: GPT, verifier: Qwen)
+  base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+  model: gemini-3.8-flash     # check the current name in Google AI Studio; override: JUDGE_MODEL=...
+  api_key_env: GEMINI_API_KEY
+  temperature: 0.0
+  reasoning_effort: low       # Gemini maps it to a thinking level/budget
+  max_tokens: null            # left unset: Gemini's OpenAI endpoint may not take max_completion_tokens
+
+nli:                          # E2 - zero-shot NLI cross-encoder
+  model: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
+  batch_size: 32
+
+finetune:                     # E3a / E3b
+  models:
+    e3a: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli   # NLI checkpoint (proposal: "start from NLI checkpoint")
+    e3b: answerdotai/ModernBERT-base
+  seeds: [13, 42, 2026]
+  max_length: 384
+  epochs: 6
+  lr: 2.0e-5
+  batch_size: 16
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  early_stopping_patience: 2
+  class_weights: balanced     # inverse frequency on train; null for plain cross-entropy
