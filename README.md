@@ -175,6 +175,7 @@ python -m teachback.finetune --exp e3a                         # E3a DeBERTa-v3 
 python -m teachback.finetune --exp e3b                         # E3b ModernBERT-base, 3 seeds (GPU)
 python -m teachback.evaluate --exp e0 e1 e2 e3a_s13 e3a_s42 e3a_s2026 --sensitivity
 python -m teachback.report                                     # Results/eval/summary.md + Visuals/*.png
+python -m teachback.error_analysis --exp e0 e2 --split test_seen # errors grouped by cause, random examples
 ```
 
 **Rows.** One decision per (patient text, field). The model sees the field, the doctor's value for it
