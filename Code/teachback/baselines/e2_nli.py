@@ -12,12 +12,13 @@
 
 The model is never trained; only the three thresholds are picked, on a train sample (--tune-rows).
 Needs: pip install torch transformers. Runs on CPU (about 20-40 min for all splits with the base
-model); a GPU is used when available. NLI scores are cached in Results/predictions/e2/scores_<split>.jsonl.
+model); a GPU (CUDA or Apple MPS) is used when available. NLI scores are cached in Results/predictions/e2/scores_<split>.jsonl.
 """
 from __future__ import annotations
 
 import argparse
 import itertools
+import os
 import random
 
 from data_gen.common import read_jsonl, write_jsonl
@@ -54,7 +55,10 @@ class NLI:
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
         self.torch = torch
-        self.dev = "cuda" if torch.cuda.is_available() else "cpu"
+        # NLI_DEVICE=cpu forces the CPU (e.g. if an Apple-GPU op is missing)
+        mps = getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available()
+        self.dev = os.environ.get("NLI_DEVICE") or ("cuda" if torch.cuda.is_available() else "mps" if mps else "cpu")
+        print(f"[e2] device {self.dev}")
         self.tok = AutoTokenizer.from_pretrained(name)
         self.model = AutoModelForSequenceClassification.from_pretrained(name).to(self.dev).eval()
         id2 = {i: l.lower() for i, l in self.model.config.id2label.items()}
