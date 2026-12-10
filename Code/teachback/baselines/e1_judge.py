@@ -3,6 +3,7 @@
   python -m teachback.baselines.e1_judge --splits val --limit 300      # a subset first (cost check)
   python -m teachback.baselines.e1_judge --splits val test_seen test_heldout
   python -m teachback.baselines.e1_judge --mock --limit 20             # no API, tests the plumbing
+  python -m teachback.baselines.e1_judge --splits val --limit 300 --sleep 7   # free tier: stay under its rate limit
 
 Needs GEMINI_API_KEY in .env (Google AI Studio). Model and endpoint: configs/eval.yaml -> judge
 (override with JUDGE_MODEL / JUDGE_BASE_URL). Calls are logged to Data/logs/judge.jsonl and reused on
@@ -13,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import random
+import time
 from collections import defaultdict
 
 from data_gen.common import PROMPTS
@@ -103,6 +105,8 @@ def main():
     ap.add_argument("--limit", type=int, default=None, help="patient texts per split (spread over drugs)")
     ap.add_argument("--exp", default="e1")
     ap.add_argument("--mock", action="store_true")
+    ap.add_argument("--sleep", type=float, default=0.0,
+                    help="seconds to wait after each new API call (free tier: about 6-7 for 10 requests a minute)")
     a = ap.parse_args()
     cfg = load_eval_cfg()
     llm = LLM("judge", {"models": {"judge": cfg["judge"]}}, mock=a.mock)
@@ -118,12 +122,15 @@ def main():
             rs = pairs[pid]
             prompt = template.format(examples=ex_block, components=components_block(rs), patient=rs[0]["patient_text"])
             mock = lambda: {"labels": {r["field"]: rng.choice(EVAL_LABELS) for r in rs}}
+            calls_before = llm.usage["calls"]
             try:
                 out = llm.json(prompt, meta={"pair_id": pid, "split": split, "prompt_version": "judge_v1"}, mock_answer=mock)
             except (FilteredError, RuntimeError) as e:
                 failed += 1
                 print(f"  {pid}: {str(e)[:120]}")
                 continue
+            if a.sleep and not a.mock and llm.usage["calls"] > calls_before:   # cached answers need no wait
+                time.sleep(a.sleep)
             labels = (out or {}).get("labels") or out or {}
             for r in rs:
                 raw = labels.get(r["field"])
