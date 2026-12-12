@@ -1,0 +1,226 @@
+{
+ "lengths": {
+  "patient": {
+   "min": 16,
+   "p50": 55,
+   "mean": 62.7,
+   "p95": 113,
+   "max": 204
+  },
+  "doctor": {
+   "min": 21,
+   "p50": 60,
+   "mean": 64.4,
+   "p95": 106,
+   "max": 158
+  },
+  "patient_by_style": {
+   "short": {
+    "min": 16,
+    "p50": 37,
+    "mean": 36.2,
+    "p95": 45,
+    "max": 105
+   },
+   "medium": {
+    "min": 31,
+    "p50": 59,
+    "mean": 61.6,
+    "p95": 89,
+    "max": 125
+   },
+   "long": {
+    "min": 17,
+    "p50": 102,
+    "mean": 103.0,
+    "p95": 139,
+    "max": 204
+   }
+  },
+  "max_tokens_note": "p95 patient+doctor fits easily in max_length 384"
+ },
+ "missing": {
+  "records": 380,
+  "field_present_share": {
+   "strength": 1.0,
+   "dose_amount": 1.0,
+   "frequency": 1.0,
+   "food_timing": 0.542,
+   "duration": 1.0,
+   "administration": 0.261,
+   "interactions": 0.374,
+   "warning_signs": 0.742,
+   "missed_dose": 0.279,
+   "max_daily": 0.045
+  },
+  "absent_rows_per_split": {
+   "train": 4256,
+   "val": 1255,
+   "test_seen": 1095,
+   "test_heldout": 2692
+  },
+  "absent_rows_total": 9298
+ },
+ "cooccurrence": {
+  "conditional": {
+   "correct": {
+    "correct": 1.0,
+    "partial": 0.412,
+    "omitted": 0.742,
+    "changed": 0.627,
+    "added": 0.39
+   },
+   "partial": {
+    "correct": 0.965,
+    "partial": 1.0,
+    "omitted": 0.788,
+    "changed": 0.66,
+    "added": 0.436
+   },
+   "omitted": {
+    "correct": 0.974,
+    "partial": 0.442,
+    "omitted": 1.0,
+    "changed": 0.694,
+    "added": 0.426
+   },
+   "changed": {
+    "correct": 0.97,
+    "partial": 0.436,
+    "omitted": 0.818,
+    "changed": 1.0,
+    "added": 0.432
+   },
+   "added": {
+    "correct": 0.976,
+    "partial": 0.465,
+    "omitted": 0.811,
+    "changed": 0.697,
+    "added": 1.0
+   }
+  },
+  "errors_per_text": {
+   "0": 310,
+   "1": 89,
+   "2": 324,
+   "3": 607,
+   "4": 662,
+   "5": 530,
+   "6": 224,
+   "7": 67,
+   "8": 12
+  },
+  "mean_errors_per_text": 3.46,
+  "top_error_combos": [
+   [
+    [
+     "changed",
+     "omitted"
+    ],
+    492
+   ],
+   [
+    [
+     "added",
+     "changed",
+     "omitted"
+    ],
+    371
+   ],
+   [
+    [
+     "changed",
+     "omitted",
+     "partial"
+    ],
+    359
+   ],
+   [
+    [],
+    310
+   ],
+   [
+    [
+     "added",
+     "changed",
+     "omitted",
+     "partial"
+    ],
+    242
+   ],
+   [
+    [
+     "omitted",
+     "partial"
+    ],
+    184
+   ]
+  ]
+ },
+ "hard": {
+  "split": "test_seen",
+  "rows_scored_by_all": 1885,
+  "all_three_wrong": 17,
+  "all_three_wrong_share": 0.009,
+  "by_gold_label": {
+   "partial": 13,
+   "omitted": 3,
+   "correct": 1
+  },
+  "by_op": {
+   "blur:vague": 12,
+   "delete:-": 3,
+   "blur:subset": 1,
+   "keep:-": 1
+  },
+  "examples": [
+   {
+    "pair_id": "sitagliptin-01-p7",
+    "field": "strength",
+    "gold": "partial",
+    "op": "blur",
+    "operator": "vague",
+    "doctor_says": "50 mg",
+    "patient_text": "They gave me whatever strength they gave me. I take one tablet on an empty stomach. I keep taking it long-term. If I get dizziness, I call my doctor right away.",
+    "e0": "changed",
+    "e1": "omitted",
+    "e2": "omitted"
+   },
+   {
+    "pair_id": "levetiracetam-05-p4",
+    "field": "warning_signs",
+    "gold": "correct",
+    "op": "keep",
+    "operator": null,
+    "doctor_says": "if you get attempts to commit suicide, panic attacks, acting aggressive, being angry, or violent: call your doctor right away",
+    "patient_text": "I think it's five hundred milligrams per tablet, take two tablets twice a day, with or without food, keep long-term, swallow whole not chew or crush, and call my doctor right away for suicide attempts, panic attacks, aggression or violence.",
+    "e0": "partial",
+    "e1": "partial",
+    "e2": "partial"
+   },
+   {
+    "pair_id": "doxycycline-07-p4",
+    "field": "administration",
+    "gold": "omitted",
+    "op": "delete",
+    "operator": null,
+    "doctor_says": "take it with a full glass of water",
+    "patient_text": "I think it's one hundred milligrams and you take it two times a day with a glass of milk for about sixty days. Try to stay away from antacids and tell the doctor before blood thinners. If you get a bad headache or blurry or double or lost vision call the doctor right away. I also take metformin.",
+    "e0": "partial",
+    "e1": "changed",
+    "e2": "changed"
+   }
+  ]
+ },
+ "dropped": {
+  "dropped_texts": 215,
+  "mismatched_fields_by_intended_op": {
+   "keep": 135,
+   "change": 39,
+   "delete": 34,
+   "blur": 26,
+   "absent": 12,
+   "add": 12
+  }
+ }
+}
