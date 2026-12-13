@@ -120,7 +120,7 @@ def train_one(exp: str, model_name: str, seed: int, cfg: dict, a) -> dict:
     tok = AutoTokenizer.from_pretrained(model_name)
     model = AutoModelForSequenceClassification.from_pretrained(
         model_name, num_labels=len(EVAL_LABELS), id2label=dict(enumerate(EVAL_LABELS)), label2id=L2I,
-        ignore_mismatched_sizes=True).to(dev)          # NLI checkpoint: 3-way head replaced by a 6-way one
+        ignore_mismatched_sizes=True).float().to(dev)          # NLI checkpoint: 3-way head replaced by a 6-way one
     enc = encode(tok, train, cfg["max_length"], a.with_doctor)
     y = [L2I[r["label"]] for r in train]
     w = torch.tensor(class_weights(train), device=dev) if cfg.get("class_weights") == "balanced" else None
@@ -165,7 +165,7 @@ def train_one(exp: str, model_name: str, seed: int, cfg: dict, a) -> dict:
                 break
     (out_dir / "train_log.json").write_text(json.dumps({"model": model_name, "seed": seed, "cfg": cfg,
                                                         "train_rows": len(train), "log": log, "best_val_macro_f1": best}, indent=1))
-    model = AutoModelForSequenceClassification.from_pretrained(out_dir).to(dev)
+    model = AutoModelForSequenceClassification.from_pretrained(out_dir).float().to(dev)
     for split in a.splits:
         rows = load_rows(split)
         write_preds(run, split, [to_pred(r, p) for r, p in zip(rows, predict(model, tok, rows, cfg, a.with_doctor, dev))])
