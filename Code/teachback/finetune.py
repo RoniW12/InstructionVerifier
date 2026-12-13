@@ -13,7 +13,7 @@ Training  class-weighted cross-entropy (inverse frequency on train), linear warm
           early stopping on val macro-F1 (original five labels), best checkpoint kept.
 Output  Results/predictions/<exp>_s<seed>/<split>.jsonl with class probabilities,
         Results/models/<exp>_s<seed>/ (weights are git-ignored), train log with per-epoch val scores.
-Needs   pip install torch transformers accelerate (a GPU is strongly recommended: ~20-40 min per seed
+Needs   pip install torch transformers accelerate (a GPU is strongly recommended; Apple MPS is used if present, E3_DEVICE overrides: ~20-40 min per seed
         for the base models on one consumer GPU; CPU works for --train-limit runs only).
 """
 from __future__ import annotations
@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import random
 import time
 from collections import Counter
@@ -104,7 +105,9 @@ def train_one(exp: str, model_name: str, seed: int, cfg: dict, a) -> dict:
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
     set_seed(seed)
-    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    mps = getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available()
+    dev = os.environ.get("E3_DEVICE") or ("cuda" if torch.cuda.is_available() else "mps" if mps else "cpu")
+    print(f"[{exp}_s{seed}] device={dev} train={a.train_limit or 'all'}", flush=True)
     run = f"{exp}_s{seed}"
     out_dir = MODELS_DIR / run
     out_dir.mkdir(parents=True, exist_ok=True)
