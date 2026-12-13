@@ -147,14 +147,14 @@ def train_one(exp: str, model_name: str, seed: int, cfg: dict, a) -> dict:
             tot, nb = tot + loss.item(), nb + 1
         f1 = val_f1(val, predict(model, tok, val, cfg, a.with_doctor, dev))
         log.append({"epoch": ep + 1, "train_loss": tot / max(1, nb), "val_macro_f1": f1, "seconds": round(time.time() - t0)})
-        print(f"[{run}] epoch {ep + 1}: loss {tot / max(1, nb):.4f}  val macro-F1 {f1:.4f}  ({log[-1]['seconds']}s)")
+        print(f"[{run}] epoch {ep + 1}: loss {tot / max(1, nb):.4f}  val macro-F1 {f1:.4f}  ({log[-1]['seconds']}s)", flush=True)
         if f1 > best:
             best, bad = f1, 0
             model.save_pretrained(out_dir), tok.save_pretrained(out_dir)
         else:
             bad += 1
             if bad >= cfg["early_stopping_patience"]:
-                print(f"[{run}] early stop (best val macro-F1 {best:.4f})")
+                print(f"[{run}] early stop (best val macro-F1 {best:.4f})", flush=True)
                 break
     (out_dir / "train_log.json").write_text(json.dumps({"model": model_name, "seed": seed, "cfg": cfg,
                                                         "train_rows": len(train), "log": log, "best_val_macro_f1": best}, indent=1))
