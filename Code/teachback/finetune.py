@@ -131,6 +131,7 @@ def train_one(exp: str, model_name: str, seed: int, cfg: dict, a) -> dict:
     use_amp = dev == "cuda" and not a.no_amp
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
     log, best, bad = [], -1.0, 0
+    n_batches = math.ceil(len(train) / cfg["batch_size"])
     for ep in range(cfg["epochs"]):
         model.train()
         idx = list(range(len(train)))
@@ -145,6 +146,12 @@ def train_one(exp: str, model_name: str, seed: int, cfg: dict, a) -> dict:
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             scaler.step(opt), scaler.update(), sched.step()
             tot, nb = tot + loss.item(), nb + 1
+            if nb % 100 == 0:                 # progress, so a slow device shows early
+                per = (time.time() - t0) / nb
+                print(f"[{run}] epoch {ep + 1}: batch {nb}/{n_batches}  loss {tot / nb:.4f}  "
+                      f"{per:.2f}s/batch  ~{per * (n_batches - nb) / 60:.0f} min left in epoch", flush=True)
+                if dev == "mps":
+                    torch.mps.empty_cache()
         f1 = val_f1(val, predict(model, tok, val, cfg, a.with_doctor, dev))
         log.append({"epoch": ep + 1, "train_loss": tot / max(1, nb), "val_macro_f1": f1, "seconds": round(time.time() - t0)})
         print(f"[{run}] epoch {ep + 1}: loss {tot / max(1, nb):.4f}  val macro-F1 {f1:.4f}  ({log[-1]['seconds']}s)", flush=True)
