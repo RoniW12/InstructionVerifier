@@ -99,7 +99,7 @@ def blur(field: str, v: dict, card: dict, rng: random.Random):
     if field == "strength":
         return {"vague": rng.choice(["the strong one", "the regular strength", "whatever strength they gave me"])}, "vague"
     if field == "dose_amount":
-        return {"vague": rng.choice(["a pill or two", "a couple", "some"])}, "vague"
+        return {"vague": rng.choice(["some", "a few", "however many they said"])}, "vague"
     if field == "frequency":
         if v.get("as_needed"):
             return {"vague": "whenever I need it"}, "drop_interval"

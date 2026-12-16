@@ -1,0 +1,180 @@
+{
+ "card": {
+  "drug": "metoprolol",
+  "class": "cardiovascular",
+  "status": "draft",
+  "note": "DRAFT from the provided FDA label sections. Check every value and source before use.",
+  "label": {
+   "set_id": "00de1f16-f979-4dbf-aa60-246ffac8d410",
+   "effective_time": "20261113",
+   "generic_name": "METOPROLOL TARTRATE"
+  },
+  "products": [
+   {
+    "strength": {
+     "value": 25,
+     "unit": "mg"
+    },
+    "form": "tablet",
+    "source": "3 DOSAGE FORMS AND STRENGTHS"
+   },
+   {
+    "strength": {
+     "value": 50,
+     "unit": "mg"
+    },
+    "form": "tablet",
+    "source": "3 DOSAGE FORMS AND STRENGTHS"
+   },
+   {
+    "strength": {
+     "value": 100,
+     "unit": "mg"
+    },
+    "form": "tablet",
+    "source": "3 DOSAGE FORMS AND STRENGTHS"
+   }
+  ],
+  "regimens": [
+   {
+    "name": "hypertension - initial",
+    "source": "2.1: usual initial 100 mg daily in single or divided doses",
+    "strength": {
+     "value": 100,
+     "unit": "mg"
+    },
+    "dose_amount": {
+     "count": 1,
+     "form": "tablet"
+    },
+    "frequency": {
+     "per_day": 1
+    },
+    "durations": [
+     {
+      "kind": "ongoing",
+      "source": "chronic therapy"
+     }
+    ]
+   },
+   {
+    "name": "angina pectoris - initial (divided doses)",
+    "source": "2.2: usual initial 100 mg daily given in two divided doses",
+    "strength": {
+     "value": 50,
+     "unit": "mg"
+    },
+    "dose_amount": {
+     "count": 1,
+     "form": "tablet"
+    },
+    "frequency": {
+     "per_day": 2
+    },
+    "durations": [
+     {
+      "kind": "ongoing",
+      "source": "chronic therapy"
+     }
+    ]
+   },
+   {
+    "name": "myocardial infarction - oral following IV tolerance and early therapy",
+    "source": "2.3: initiate 50 mg every 6 hours for 48 hours, then titrate to maintenance 100 mg twice daily and continue for at least 3 months",
+    "strength": {
+     "value": 50,
+     "unit": "mg"
+    },
+    "dose_amount": {
+     "count": 1,
+     "form": "tablet"
+    },
+    "frequency": {
+     "every_hours": 6,
+     "per_day": 4
+    },
+    "durations": [
+     {
+      "kind": "hours",
+      "n": 48,
+      "source": "2.3"
+     },
+     {
+      "kind": "months",
+      "n": 3,
+      "source": "2.3"
+     }
+    ]
+   },
+   {
+    "name": "myocardial infarction - maintenance oral",
+    "source": "2.3: maintenance dosage titrated to 100 mg twice daily",
+    "strength": {
+     "value": 100,
+     "unit": "mg"
+    },
+    "dose_amount": {
+     "count": 1,
+     "form": "tablet"
+    },
+    "frequency": {
+     "per_day": 2
+    },
+    "durations": [
+     {
+      "kind": "months",
+      "n": 3,
+      "source": "2.3"
+     }
+    ]
+   }
+  ],
+  "food_timing": {
+   "value": {
+    "tags": [
+     "with_meals",
+     "after_meal"
+    ]
+   },
+   "source": "17 PATIENT COUNSELING INFORMATION; 2 DOSAGE AND ADMINISTRATION: take with or immediately following meals"
+  },
+  "administration": null,
+  "interactions": null,
+  "warning_signs": {
+   "value": {
+    "groups": [
+     {
+      "symptoms": [
+       "difficulty breathing"
+      ],
+      "action": "call_doctor_now"
+     },
+     {
+      "symptoms": [
+       "signs of low blood sugar or hypoglycemia"
+      ],
+      "action": "call_doctor_now"
+     },
+     {
+      "symptoms": [
+       "worsening shortness of breath or signs of worsening heart failure"
+      ],
+      "action": "call_doctor_now"
+     }
+    ]
+   },
+   "source": "17 PATIENT COUNSELING INFORMATION; 5 WARNINGS AND PRECAUTIONS"
+  },
+  "missed_dose": {
+   "value": {
+    "tag": "take_when_remembered_skip_if_close",
+    "no_double": true
+   },
+   "source": "17 PATIENT COUNSELING INFORMATION: If a dose is missed, take only the next scheduled dose (without doubling it)."
+  },
+  "max_daily": null
+ },
+ "errors": [
+  "sampler/operators fail: KeyError: 'hours'"
+ ]
+}

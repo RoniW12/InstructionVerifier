@@ -1,0 +1,157 @@
+{
+ "drug": "warfarin",
+ "class": "anticoagulants",
+ "status": "draft",
+ "note": "DRAFT from the provided label text. Check every value and source before use.",
+ "label": {
+  "set_id": "61ab23a7-bc67-4777-854a-bf43c788a69a",
+  "effective_time": "20261109",
+  "generic_name": "WARFARIN SODIUM"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 7.5,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "initial dose - lower end",
+   "source": "2.3 Initial and Maintenance Dosing: If genotype not known, initial dose usually 2 to 5 mg once daily",
+   "strength": {
+    "value": 2,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.3 Individualize duration; anticoagulation continued until danger of thrombosis passed"
+    }
+   ]
+  },
+  {
+   "name": "initial dose - higher end",
+   "source": "2.3 Initial and Maintenance Dosing: If genotype not known, initial dose usually 2 to 5 mg once daily",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.3 Individualize duration; anticoagulation continued until danger of thrombosis passed"
+    }
+   ]
+  },
+  {
+   "name": "typical maintenance dose",
+   "source": "2.3 Typical maintenance doses are 2 to 10 mg once daily",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.3 Individualize duration; anticoagulation continued until danger of thrombosis passed"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food"
+   ]
+  },
+  "source": "MEDICATION GUIDE: \"Eat a normal, balanced diet. Talk to your healthcare provider before you make any diet changes. Do not eat large amounts of leafy, green vegetables.\""
+ },
+ "administration": null,
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "nsaids_or_aspirin",
+     "rule": "avoid"
+    },
+    {
+     "agent": "blood_thinners",
+     "rule": "avoid"
+    }
+   ]
+  },
+  "source": "MEDICATION GUIDE and 7 DRUG INTERACTIONS: lists many drugs that increase bleeding risk; Medication Guide: \"Do not take other medicines that contain warfarin sodium\"; also warns about NSAIDs and other medicines that increase bleeding risk"
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "unusual bruising",
+      "nosebleeds",
+      "bleeding gums",
+      "bleeding from cuts that takes a long time to stop",
+      "pink or brown urine",
+      "red or black stools",
+      "coughing up blood",
+      "vomiting blood or material that looks like coffee grounds",
+      "headache",
+      "dizziness",
+      "weakness"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "pain, color, or temperature change to any area of your body (possible skin necrosis)"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "passing less urine than usual",
+      "blood in the urine"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "MEDICATION GUIDE: bleeding signs; WARNINGS AND PRECAUTIONS (5.2) tissue necrosis; WARNINGS AND PRECAUTIONS (5.4) kidney problems"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "take_when_remembered_skip_if_close",
+   "no_double": true
+  },
+  "source": "MEDICATION GUIDE and 17 PATIENT COUNSELING INFORMATION: \"If you miss a dose of warfarin sodium, call your healthcare provider. Take the dose as soon as possible on the same day. Do not take a double dose of warfarin sodium the next day to make up for a missed dose.\""
+ },
+ "max_daily": null,
+ "cleanup": [
+  "administration dropped: bad shape"
+ ]
+}

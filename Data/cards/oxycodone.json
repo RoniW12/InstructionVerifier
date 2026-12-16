@@ -1,0 +1,146 @@
+{
+ "drug": "oxycodone",
+ "class": "pain",
+ "status": "draft",
+ "note": "DRAFT from the provided FDA label text. Check every value and source before use; values marked CHECK are not stated in the label.",
+ "label": {
+  "set_id": "338b5391-e5f7-40a2-8b15-57f47cbc4813",
+  "effective_time": "20260909",
+  "generic_name": "OXYCODONE HYDROCHLORIDE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "form": "capsule",
+   "source": "3 DOSAGE FORMS AND STRENGTHS: Immediate-release capsules: 5 mg"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "initial adult dosing (lower end)",
+   "source": "2 DOSAGE AND ADMINISTRATION: Initiate treatment in a dosing range of 5 to 15 mg every 4 to 6 hours as needed for pain",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "capsule"
+   },
+   "frequency": {
+    "per_day": 6
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 10,
+     "source": "CHECK: label states acute pain often requires only a few days but no specific duration is given"
+    }
+   ]
+  },
+  {
+   "name": "typical adult dosing (mid-range)",
+   "source": "2 DOSAGE AND ADMINISTRATION: Initiate treatment in a dosing range of 5 to 15 mg every 4 to 6 hours as needed for pain",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 2,
+    "form": "capsule"
+   },
+   "frequency": {
+    "per_day": 6
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 10,
+     "source": "CHECK: label states acute pain often requires only a few days but no specific duration is given"
+    }
+   ]
+  },
+  {
+   "name": "higher single-dose adult (upper range)",
+   "source": "2 DOSAGE AND ADMINISTRATION: Initiate treatment in a dosing range of 5 to 15 mg every 4 to 6 hours as needed for pain",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 3,
+    "form": "capsule"
+   },
+   "frequency": {
+    "per_day": 6
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 10,
+     "source": "CHECK: label states acute pain often requires only a few days but no specific duration is given"
+    }
+   ]
+  }
+ ],
+ "food_timing": null,
+ "administration": null,
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "alcohol",
+     "rule": "avoid"
+    }
+   ]
+  },
+  "source": "Medication Guide and BOXED WARNING: Do not drink alcohol; concomitant use with alcohol or other CNS depressants can cause severe drowsiness, respiratory depression, coma, and death; Warnings: Risks from concomitant use with benzodiazepines or other CNS depressants"
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "trouble breathing",
+      "shortness of breath",
+      "extreme drowsiness",
+      "light-headedness when changing positions",
+      "feeling faint"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "slow or shallow breathing",
+      "difficulty breathing after taking medication"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "signs of allergic reaction such as swelling of the face, tongue, or throat",
+      "chest pain"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "Medication Guide: Get emergency help or call 911 right away if you take too much; Get emergency medical help or call 911 right away if you have trouble breathing, shortness of breath, fast heartbeat, chest pain, swelling of your face, tongue, or throat, extreme drowsiness, light-headedness when changing positions, feeling faint"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "take_when_remembered_skip_if_close",
+   "no_double": true
+  },
+  "source": "Medication Guide: If you miss a dose, take your next dose at your usual time"
+ },
+ "max_daily": null,
+ "cleanup": [
+  "food_timing dropped: bad shape",
+  "administration dropped: bad shape",
+  "2026-12-01 review: warning signs rewritten in patient words (removed infant, clinician-only and non-symptom items)"
+ ]
+}

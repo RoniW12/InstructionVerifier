@@ -1,0 +1,196 @@
+{
+ "drug": "lisinopril",
+ "class": "cardiovascular",
+ "status": "draft",
+ "note": "DRAFT from the provided label text. Check every value and source before use.",
+ "label": {
+  "set_id": "03a497fe-fb09-4b2c-8ee0-2019600192b8",
+  "effective_time": "20261111",
+  "generic_name": "LISINOPRIL"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 2.5,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 20,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 30,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 40,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "hypertension initial adult dose",
+   "source": "2.1 Hypertension Initial Therapy in adults: Initial dose 10 mg once daily",
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Hypertension: Dosage should be adjusted according to blood pressure response"
+    }
+   ]
+  },
+  {
+   "name": "hypertension usual maintenance range",
+   "source": "2.1 Hypertension: usual dosage range 20 mg to 40 mg once daily",
+   "strength": {
+    "value": 20,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Hypertension: usual dosage range 20 mg to 40 mg per day"
+    }
+   ]
+  },
+  {
+   "name": "heart failure initiation",
+   "source": "2.2 Heart Failure: recommended starting dose 5 mg once daily",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 Heart Failure: increase as tolerated to a maximum of 40 mg once daily"
+    }
+   ]
+  },
+  {
+   "name": "acute myocardial infarction (post-MI) regimen",
+   "source": "2.3 Reduction of Mortality in Acute Myocardial Infarction: 5 mg, then 5 mg after 24 hours, then 10 mg once daily; continue for at least six weeks",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "weeks",
+     "n": 6,
+     "source": "2.3 Reduction of Mortality in Acute Myocardial Infarction: Dosing should continue for at least six weeks"
+    }
+   ]
+  }
+ ],
+ "food_timing": null,
+ "administration": null,
+ "interactions": null,
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "swelling of face, extremities, eyes, lips, tongue",
+      "difficulty in swallowing or breathing"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "light-headedness especially during the first few days of therapy",
+      "fainting (syncope)"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "sore throat",
+      "fever"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "yellowing of the skin or eyes"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "5 WARNINGS AND PRECAUTIONS; 17 PATIENT COUNSELING INFORMATION; BOXED WARNING"
+ },
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "food_timing dropped: bad shape",
+  "administration dropped: bad shape",
+  "interactions: removed 7 items outside the vocabulary",
+  "interactions dropped: no items in the vocabulary",
+  "missed_dose dropped: bad shape",
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: warning signs rewritten in patient words (removed infant, clinician-only and non-symptom items)"
+ ]
+}

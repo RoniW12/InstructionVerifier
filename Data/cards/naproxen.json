@@ -1,0 +1,191 @@
+{
+ "drug": "naproxen",
+ "class": "pain",
+ "status": "draft",
+ "note": "DRAFT from the openFDA label text by Claude. Check every value and source before use; values marked CHECK are not stated in the label.",
+ "label": {
+  "set_id": "181c2d5b-2c61-bf20-e063-6294a90a3f7f",
+  "effective_time": "20261103",
+  "generic_name": "NAPROXEN SODIUM"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 275,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 550,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "rheumatoid/osteoarthritis/ankylosing spondylitis",
+   "source": "2.2 Table 1: 275 mg or 550 mg twice daily",
+   "strength": {
+    "value": 550,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 During long-term administration"
+    }
+   ]
+  },
+  {
+   "name": "management of acute pain (starting) - rapid onset preferred",
+   "source": "2.4 Recommended starting dose 550 mg followed by 550 mg every 12 hours",
+   "strength": {
+    "value": 550,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 10,
+     "source": "2.4 short-course typical; duration not specified in label (CHECK)"
+    }
+   ]
+  },
+  {
+   "name": "management of acute pain (as-needed option)",
+   "source": "2.4 275 mg every 6 to 8 hours as required",
+   "strength": {
+    "value": 275,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 4
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 10,
+     "source": "2.4 short-course typical; duration not specified in label (CHECK)"
+    }
+   ]
+  },
+  {
+   "name": "acute pain, 275 mg three times a day",
+   "source": "acute pain: 275 mg every 6 to 8 hours",
+   "strength": {
+    "value": 275,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 3
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 10,
+     "source": "CHECK"
+    }
+   ]
+  }
+ ],
+ "food_timing": null,
+ "administration": null,
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "blood_thinners",
+     "rule": "tell_doctor"
+    },
+    {
+     "agent": "nsaids_or_aspirin",
+     "rule": "avoid"
+    }
+   ]
+  },
+  "source": "7 DRUG INTERACTIONS: warfarin/anticoagulants, aspirin, SSRIs/SNRIs; Patient Counseling (17): \"Do not use low-dose aspirin concomitantly ... until they talk to their healthcare provider\""
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "chest pain",
+      "shortness of breath",
+      "weakness or slurring of speech"
+     ],
+     "action": "emergency_help"
+    },
+    {
+     "symptoms": [
+      "epigastric pain",
+      "black or bloody stools",
+      "vomit blood"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "nausea",
+      "fatigue",
+      "jaundice",
+      "right upper quadrant tenderness",
+      "flu-like symptoms"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "shortness of breath",
+      "unexplained weight gain",
+      "swelling of arms, legs, hands, or feet"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "rash or fever"
+     ],
+     "action": "stop_and_call_doctor_now"
+    }
+   ]
+  },
+  "source": "BOXED WARNING; 5 WARNINGS AND PRECAUTIONS (5.2,5.3,5.5,5.9,5.10); 17 PATIENT COUNSELING INFORMATION; Medication Guide (spl_medguide)"
+ },
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "food_timing dropped: bad shape",
+  "administration dropped: bad shape",
+  "interactions: removed 1 items outside the vocabulary",
+  "missed_dose dropped: bad shape",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)"
+ ]
+}

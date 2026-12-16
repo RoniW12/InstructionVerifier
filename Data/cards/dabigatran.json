@@ -1,0 +1,204 @@
+{
+ "drug": "dabigatran",
+ "class": "anticoagulants",
+ "status": "draft",
+ "note": "DRAFT from the FDA label text. Check every value and source before use.",
+ "label": {
+  "set_id": "e7eff2fc-3fac-4ad5-985b-2b8cc28eb84a",
+  "effective_time": "20261106",
+  "generic_name": "DABIGATRAN ETEXILATE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 75,
+    "unit": "mg"
+   },
+   "form": "capsule",
+   "source": "3 Dosage Forms and Strengths"
+  },
+  {
+   "strength": {
+    "value": 110,
+    "unit": "mg"
+   },
+   "form": "capsule",
+   "source": "3 Dosage Forms and Strengths"
+  },
+  {
+   "strength": {
+    "value": 150,
+    "unit": "mg"
+   },
+   "form": "capsule",
+   "source": "3 Dosage Forms and Strengths"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "non-valvular atrial fibrillation (stroke risk reduction)",
+   "source": "2.2 Recommended Dosage: 150 mg twice daily for CrCl > 30 mL/min; 75 mg twice daily for CrCl 15-30 mL/min",
+   "strength": {
+    "value": 150,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "capsule"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation"
+    }
+   ]
+  },
+  {
+   "name": "non-valvular atrial fibrillation (reduced dose for renal impairment)",
+   "source": "2.2 Recommended Dosage: 75 mg twice daily for CrCl 15-30 mL/min",
+   "strength": {
+    "value": 75,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "capsule"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation"
+    }
+   ]
+  },
+  {
+   "name": "treatment of DVT and PE (after 5–10 days parenteral anticoagulation)",
+   "source": "2.2 Treatment of DVT and PE: 150 mg twice daily after 5 to 10 days of parenteral anticoagulation",
+   "strength": {
+    "value": 150,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "capsule"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 Treatment of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients"
+    }
+   ]
+  },
+  {
+   "name": "hip replacement prophylaxis, 220 mg once a day",
+   "source": "2.2 Prophylaxis of DVT and PE Following Hip Replacement Surgery: 110 mg first day, then 220 mg once daily for 28-35 days",
+   "strength": {
+    "value": 110,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 2,
+    "form": "capsule"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 28,
+     "source": "2.2 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism Following Hip Replacement Surgery"
+    },
+    {
+     "kind": "days",
+     "n": 35,
+     "source": "2.2 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism Following Hip Replacement Surgery"
+    }
+   ]
+  }
+ ],
+ "food_timing": null,
+ "administration": {
+  "value": {
+   "tags": [
+    "swallow_whole",
+    "do_not_chew_or_crush",
+    "full_glass_of_water"
+   ]
+  },
+  "source": "17 PATIENT COUNSELING INFORMATION: Advise patients not to chew or break the capsules; the capsule should be taken with a full glass of water."
+ },
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "nsaids_or_aspirin",
+     "rule": "tell_doctor"
+    },
+    {
+     "agent": "blood_thinners",
+     "rule": "tell_doctor"
+    }
+   ]
+  },
+  "source": "MEDICATION GUIDE and 7 Drug Interactions: lists aspirin, chronic NSAIDs, warfarin, heparin, antiplatelet agents and describes P-gp inducers/inhibitors (e.g., rifampin, dronedarone, ketoconazole) with recommendations to avoid or adjust."
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "unexpected bleeding or bleeding that lasts a long time",
+      "unusual bleeding from the gums",
+      "nose bleeds that happen often",
+      "pink or brown urine",
+      "red or black stools",
+      "bruises that appear without known cause or that get bigger",
+      "cough up blood",
+      "vomit blood or vomit that looks like coffee grounds",
+      "unexpected pain, swelling, or joint pain",
+      "headaches, feeling dizzy or weak"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "back pain",
+      "tingling or numbness (especially in the lower limbs)",
+      "muscle weakness",
+      "loss of control of bowels or bladder"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "hives, rash, itching",
+      "chest pain or tightness",
+      "swelling of the face or tongue",
+      "trouble breathing or wheezing",
+      "feeling dizzy or faint"
+     ],
+     "action": "emergency_help"
+    }
+   ]
+  },
+  "source": "MEDICATION GUIDE and 17 PATIENT COUNSELING INFORMATION: lists bleeding signs, spinal/epidural hematoma symptoms, and allergic reaction signs."
+ },
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "food_timing dropped: bad shape",
+  "interactions: removed 1 items outside the vocabulary",
+  "missed_dose dropped: bad shape",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)"
+ ]
+}

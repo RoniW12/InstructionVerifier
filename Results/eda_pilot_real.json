@@ -1,0 +1,109 @@
+{
+ "pairs": 36,
+ "rows": 284,
+ "dropped_by_verifier": 9,
+ "near_duplicates_removed": 0,
+ "label_share": {
+  "correct": 0.493,
+  "partial": 0.088,
+  "omitted": 0.204,
+  "changed": 0.158,
+  "added": 0.056
+ },
+ "label_counts": {
+  "correct": 140,
+  "partial": 25,
+  "changed": 45,
+  "omitted": 58,
+  "added": 16
+ },
+ "per_field": {
+  "strength": {
+   "correct": 22,
+   "changed": 5,
+   "partial": 3,
+   "omitted": 6
+  },
+  "dose_amount": {
+   "correct": 17,
+   "partial": 6,
+   "omitted": 5,
+   "changed": 8
+  },
+  "frequency": {
+   "correct": 15,
+   "omitted": 8,
+   "changed": 8,
+   "partial": 5
+  },
+  "food_timing": {
+   "correct": 16,
+   "omitted": 4,
+   "partial": 1,
+   "changed": 3,
+   "added": 1
+  },
+  "duration": {
+   "correct": 15,
+   "changed": 12,
+   "omitted": 8,
+   "partial": 1
+  },
+  "administration": {
+   "correct": 4,
+   "omitted": 2,
+   "added": 5,
+   "changed": 1
+  },
+  "interactions": {
+   "added": 3,
+   "correct": 12,
+   "changed": 5,
+   "omitted": 3,
+   "partial": 2
+  },
+  "warning_signs": {
+   "partial": 4,
+   "correct": 17,
+   "omitted": 11,
+   "changed": 1,
+   "added": 1
+  },
+  "missed_dose": {
+   "omitted": 6,
+   "partial": 3,
+   "correct": 13,
+   "added": 2
+  },
+  "max_daily": {
+   "added": 4,
+   "correct": 9,
+   "omitted": 5,
+   "changed": 2
+  }
+ },
+ "patient_words": {
+  "min": 33,
+  "mean": 73.3,
+  "max": 134
+ },
+ "doctor_words": {
+  "min": 65,
+  "mean": 91.4,
+  "max": 123
+ },
+ "fully_correct_pairs": 3,
+ "noise_counts": {
+  "distractor": 5,
+  "shuffled_order": 3,
+  "other_medication": 9,
+  "self_correction": 6,
+  "transcript": 3,
+  "filler": 5,
+  "question_back": 8
+ },
+ "mismatched_ops_in_dropped": {
+  "keep": 4,
+  "change": 6
+ }
+}

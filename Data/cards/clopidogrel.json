@@ -1,0 +1,116 @@
+{
+ "drug": "clopidogrel",
+ "class": "anticoagulants",
+ "status": "draft",
+ "note": "DRAFT from the FDA label text. Check every value and source before use.",
+ "label": {
+  "set_id": "4cd07a3c-9673-4aa0-b76a-d79df2399ee1",
+  "effective_time": "20261111",
+  "generic_name": "CLOPIDOGREL BISULFATE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 75,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 300,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "maintenance dose (recent MI, recent stroke, or PAD)",
+   "source": "2 DOSAGE AND ADMINISTRATION; 2.2 Recent MI, Recent Stroke, or Established Peripheral Arterial Disease: 75 mg once daily",
+   "strength": {
+    "value": 75,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 Recent MI, Recent Stroke, or Established Peripheral Arterial Disease"
+    }
+   ]
+  },
+  {
+   "name": "acute coronary syndrome (maintenance after loading dose)",
+   "source": "2.1 Acute Coronary Syndrome: initiate with 300 mg loading dose then continue 75 mg once daily",
+   "strength": {
+    "value": 75,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Acute Coronary Syndrome"
+    }
+   ]
+  }
+ ],
+ "food_timing": null,
+ "administration": null,
+ "interactions": null,
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "unexpected bleeding or bleeding that lasts a long time",
+      "blood in your urine (pink, red or brown urine)",
+      "red or black stools (looks like tar)",
+      "bruises that happen without a known cause or get larger",
+      "coughing up blood or blood clots",
+      "vomit blood or vomit that looks like coffee grounds"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "purplish spots on the skin or in the mouth (purpura)",
+      "yellow skin or eyes (jaundice)",
+      "feeling very tired or weak"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "Medication Guide; 5 WARNINGS AND PRECAUTIONS (TTP)"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "take_when_remembered_skip_if_close",
+   "no_double": true
+  },
+  "source": "Medication Guide: If you miss a dose, take as soon as you remember. If it is almost time for your next dose, skip the missed dose. Do not take 2 doses at the same time."
+ },
+ "max_daily": null,
+ "cleanup": [
+  "food_timing dropped: bad shape",
+  "administration dropped: bad shape",
+  "interactions: removed 11 items outside the vocabulary",
+  "interactions dropped: no items in the vocabulary"
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "drug": "cetirizine",
+ "class": "steroids_respiratory",
+ "status": "draft",
+ "note": "DRAFT from the provided label sections. Check every value and source before use.",
+ "label": {
+  "set_id": "7e94be37-0971-44b3-9857-f56330d810b6",
+  "effective_time": "20260325",
+  "generic_name": "CETIRIZINE HYDROCHLORIDE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 1,
+    "unit": "mg/mL"
+   },
+   "form": "oral solution",
+   "source": "dosage_and_administration; how_supplied"
+  },
+  {
+   "strength": {
+    "value": 5,
+    "unit": "mg/5 mL"
+   },
+   "form": "oral solution",
+   "source": "how_supplied"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "adults, 10 mg once a day",
+   "source": "CHECK: adult tablet dosing (replaced a children's syrup draft)",
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "adults, 5 mg once a day (milder symptoms)",
+   "source": "CHECK: adult tablet dosing (replaced a children's syrup draft)",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "adults, 10 mg once a day",
+   "source": "CHECK: adult tablet dosing (replaced a children's syrup draft)",
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "adults, 5 mg once a day (milder symptoms)",
+   "source": "CHECK: adult tablet dosing (replaced a children's syrup draft)",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food"
+   ]
+  },
+  "source": "dosage_and_administration: can be taken without regard to food consumption"
+ },
+ "administration": null,
+ "interactions": null,
+ "warning_signs": null,
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "administration dropped: bad shape",
+  "interactions: removed 5 items outside the vocabulary",
+  "interactions dropped: no items in the vocabulary",
+  "warning_signs dropped: bad shape",
+  "missed_dose dropped: bad shape",
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)"
+ ]
+}

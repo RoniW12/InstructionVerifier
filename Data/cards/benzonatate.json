@@ -1,0 +1,122 @@
+{
+ "drug": "benzonatate",
+ "class": "steroids_respiratory",
+ "status": "draft",
+ "note": "DRAFT from the provided label text. Check every value and source before use; values marked CHECK are not stated in the label.",
+ "label": {
+  "set_id": "23a5de40-76d0-4117-8d31-2b2f8a6b0a28",
+  "effective_time": "20260928",
+  "generic_name": "BENZONATATE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 100,
+    "unit": "mg"
+   },
+   "form": "capsule",
+   "source": "HOW SUPPLIED"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "usual adult dose (100 mg) three times a day as needed",
+   "source": "DOSAGE AND ADMINISTRATION: Usual dose is one 100 mg capsule three times a day as needed",
+   "strength": {
+    "value": 100,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "capsule"
+   },
+   "frequency": {
+    "per_day": 3
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 10,
+     "source": "CHECK: not stated"
+    }
+   ]
+  },
+  {
+   "name": "alternate adult dose (200 mg) three times a day as needed",
+   "source": "DOSAGE AND ADMINISTRATION: Usual dose is one 200 mg capsule three times a day as needed",
+   "strength": {
+    "value": 200,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "capsule"
+   },
+   "frequency": {
+    "per_day": 3
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 10,
+     "source": "CHECK: not stated"
+    }
+   ]
+  }
+ ],
+ "food_timing": null,
+ "administration": {
+  "value": {
+   "tags": [
+    "swallow_whole",
+    "do_not_chew_or_crush"
+   ]
+  },
+  "source": "DOSAGE AND ADMINISTRATION; Information for Patients: Swallow benzonatate capsules whole. Do not break, chew, dissolve, cut, or crush benzonatate capsules."
+ },
+ "interactions": null,
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "trouble breathing",
+      "tightness in the throat",
+      "feeling faint"
+     ],
+     "action": "emergency_help"
+    },
+    {
+     "symptoms": [
+      "bizarre behavior",
+      "mental confusion",
+      "visual hallucinations"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "numbness or tingling of the tongue, mouth, throat, or face",
+      "difficulty swallowing or choking from release of medication in the mouth"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "WARNINGS; Information for Patients"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "take_when_remembered_skip_if_close",
+   "no_double": true
+  },
+  "source": "Information for Patients: If you miss a dose of benzonatate capsules, skip that dose and take the next dose at the next scheduled time. Do not take 2 doses of benzonatate capsules at one time."
+ },
+ "max_daily": null,
+ "cleanup": [
+  "food_timing dropped: bad shape",
+  "interactions dropped: bad shape",
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: warning signs rewritten in patient words (removed infant, clinician-only and non-symptom items)"
+ ]
+}

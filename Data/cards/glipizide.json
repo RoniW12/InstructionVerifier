@@ -1,0 +1,155 @@
+{
+ "drug": "glipizide",
+ "class": "diabetes",
+ "status": "draft",
+ "note": "DRAFT from the provided label text. Check every value and source before use; values marked CHECK are not stated in the label.",
+ "label": {
+  "set_id": "2110a7ca-3c1f-4db4-9211-65546b74533c",
+  "effective_time": "20261009",
+  "generic_name": "GLIPIZIDE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 2.5,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "HOW SUPPLIED: Glipizide tablets, USP are available in 2.5 mg"
+  },
+  {
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "HOW SUPPLIED: Glipizide tablets, USP are available in 5 mg"
+  },
+  {
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "HOW SUPPLIED: Glipizide tablets, USP are available in 10 mg"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "initial adult dose",
+   "source": "DOSAGE AND ADMINISTRATION: Initial Dose: The recommended starting dose is 5 mg, given before breakfast.",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "DOSAGE AND ADMINISTRATION: no fixed dosage regimen; therapy individualized"
+    }
+   ]
+  },
+  {
+   "name": "initial dose - geriatric or liver disease",
+   "source": "DOSAGE AND ADMINISTRATION: Geriatric patients or those with liver disease may be started on 2.5 mg.",
+   "strength": {
+    "value": 2.5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "DOSAGE AND ADMINISTRATION: individualized dosing; monitor"
+    }
+   ]
+  },
+  {
+   "name": "maximum once-daily dose",
+   "source": "DOSAGE AND ADMINISTRATION: The maximum recommended once daily dose is 15 mg.",
+   "strength": {
+    "value": 15,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "DOSAGE AND ADMINISTRATION"
+    }
+   ]
+  },
+  {
+   "name": "maximum 40 mg a day, 20 mg twice a day",
+   "source": "DOSAGE AND ADMINISTRATION: The maximum recommended total daily dose is 40 mg.",
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 2,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "DOSAGE AND ADMINISTRATION"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "before_meal"
+   ]
+  },
+  "source": "DOSAGE AND ADMINISTRATION: in general, glipizide tablets should be given approximately 30 minutes before a meal"
+ },
+ "administration": null,
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "nsaids_or_aspirin",
+     "rule": "tell_doctor"
+    },
+    {
+     "agent": "blood_thinners",
+     "rule": "tell_doctor"
+    }
+   ]
+  },
+  "source": "DRUG INTERACTIONS: The hypoglycemic action of sulfonylureas may be potentiated by certain drugs including nonsteroidal anti-inflammatory agents ... coumarins"
+ },
+ "warning_signs": null,
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "administration dropped: bad shape",
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)"
+ ]
+}

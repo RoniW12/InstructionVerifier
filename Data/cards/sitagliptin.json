@@ -1,0 +1,179 @@
+{
+ "drug": "sitagliptin",
+ "class": "diabetes",
+ "status": "draft",
+ "note": "DRAFT from the FDA label text. Check every value and source before use; values marked CHECK are not stated in the label.",
+ "label": {
+  "set_id": "b2da9d77-154b-48f7-8793-3f4a24dfafc6",
+  "effective_time": "20261102",
+  "generic_name": "SITAGLIPTIN"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 100,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 50,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 25,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "typical adult dose",
+   "source": "2.1 Recommended Dosage: 100 mg orally once daily",
+   "strength": {
+    "value": 100,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Recommended Dosage"
+    }
+   ]
+  },
+  {
+   "name": "moderate renal impairment",
+   "source": "2.2 Recommendations for Use in Renal Impairment: 50 mg once daily for eGFR ≥30 to <45 mL/min/1.73 m2",
+   "strength": {
+    "value": 50,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 Recommendations for Use in Renal Impairment"
+    }
+   ]
+  },
+  {
+   "name": "severe renal impairment or ESRD",
+   "source": "2.2 Recommendations for Use in Renal Impairment: 25 mg once daily for eGFR <30 mL/min/1.73 m2 or ESRD",
+   "strength": {
+    "value": 25,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 Recommendations for Use in Renal Impairment"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food"
+   ]
+  },
+  "source": "2 DOSAGE AND ADMINISTRATION: ZITUVIO can be taken with or without food; also reiterated in Medication Guide: You can take ZITUVIO with or without food"
+ },
+ "administration": null,
+ "interactions": null,
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "severe abdominal pain, sometimes radiating to the back",
+      "vomiting"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "increasing shortness of breath",
+      "trouble breathing, especially when lying down",
+      "swelling or fluid retention (feet, ankles, legs)",
+      "unusually fast weight increase",
+      "unusual tiredness"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "headache",
+      "drowsiness",
+      "irritability",
+      "hunger",
+      "dizziness",
+      "confusion",
+      "sweating",
+      "feeling jittery",
+      "weakness",
+      "fast heartbeat"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "rash",
+      "hives",
+      "swelling of the face, lips, tongue, or throat",
+      "difficulty breathing or swallowing"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "severe joint pain"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "blisters or breakdown/erosion of outer layer of skin"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "Medication Guide and Patient Counseling Information: pancreatitis, heart failure, hypoglycemia, hypersensitivity reactions, severe arthralgia, bullous pemphigoid; Warnings and Precautions (5)"
+ },
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "administration dropped: bad shape",
+  "interactions dropped: bad shape",
+  "missed_dose dropped: bad shape"
+ ]
+}

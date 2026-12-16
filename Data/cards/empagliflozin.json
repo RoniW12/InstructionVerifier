@@ -1,0 +1,150 @@
+{
+ "drug": "empagliflozin",
+ "class": "diabetes",
+ "status": "draft",
+ "note": "DRAFT from the provided FDA label text. Check every value and source before use.",
+ "label": {
+  "set_id": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+  "effective_time": "20261110",
+  "generic_name": "EMPAGLIFLOZIN"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS; 16 HOW SUPPLIED/STORAGE AND HANDLING"
+  },
+  {
+   "strength": {
+    "value": 25,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS; 16 HOW SUPPLIED/STORAGE AND HANDLING"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "standard maintenance (adult)",
+   "source": "2 DOSAGE AND ADMINISTRATION; Table 1 Recommended Dosage: 10 mg orally once daily in the morning, taken with or without food",
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1,
+    "timing": "morning"
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 Table 1"
+    }
+   ]
+  },
+  {
+   "name": "increased dose for additional glycemic control",
+   "source": "2 DOSAGE AND ADMINISTRATION; 2.2 For additional glycemic control, dosage may be increased to 25 mg orally once daily in patients tolerating 10 mg once daily",
+   "strength": {
+    "value": 25,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1,
+    "timing": "morning"
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 Table 1"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food",
+    "in_the_morning"
+   ]
+  },
+  "source": "2.2 Recommended Dosage: taken in the morning, taken with or without food; Medication Guide: Take JARDIANCE by mouth 1 time in the morning each day, with or without food"
+ },
+ "administration": null,
+ "interactions": null,
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "nausea",
+      "vomiting",
+      "stomach-area (abdominal) pain",
+      "tiredness",
+      "trouble breathing",
+      "ketones in your urine or blood"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "dizziness",
+      "fainting",
+      "light-headedness",
+      "weakness",
+      "signs of dehydration (for example, reduced urination)"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "pain or tenderness, redness, or swelling of the genitals or the area from the genitals back to the rectum",
+      "fever above 100.4°F",
+      "malaise"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "rash",
+      "hives",
+      "swelling of your face, lips, mouth, or throat",
+      "difficulty breathing or swallowing"
+     ],
+     "action": "stop_and_call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "new pain or tenderness, sores or ulcers, or infections involving the leg or foot"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "Medication Guide; 5 WARNINGS AND PRECAUTIONS (Diabetic Ketoacidosis, Volume Depletion, Genitourinary Infections, Hypersensitivity Reactions, Lower Limb Amputation)"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "take_when_remembered_skip_if_close",
+   "no_double": true
+  },
+  "source": "2.4 Recommendations Regarding Missed Dose; Medication Guide (If a dose is missed, take as soon as you remember; do not double up the next dose)"
+ },
+ "max_daily": null,
+ "cleanup": [
+  "administration dropped: bad shape",
+  "interactions dropped: no items in the vocabulary",
+  "max_daily dropped: bad shape"
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "drug": "rivaroxaban",
+ "class": "anticoagulants",
+ "status": "draft",
+ "note": "DRAFT from the provided label text. Check every value and source before use.",
+ "label": {
+  "set_id": "e98f6d83-5172-97a1-ee41-5d7d1d8ba2fd",
+  "effective_time": "20261021",
+  "generic_name": "RIVAROXABAN"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 2.5,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "reduction of risk of major cardiovascular events (CAD)",
+   "source": "2 DOSAGE AND ADMINISTRATION: 2.5 mg orally twice daily with or without food, in combination with aspirin (75 to 100 mg) once daily; Table 1",
+   "strength": {
+    "value": 2.5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Table 1 (chronic therapy to reduce risk of major cardiovascular events)"
+    }
+   ]
+  },
+  {
+   "name": "reduction of risk of major thrombotic vascular events (PAD)",
+   "source": "2 DOSAGE AND ADMINISTRATION: 2.5 mg orally twice daily with or without food, in combination with aspirin (75 to 100 mg) once daily; Table 1",
+   "strength": {
+    "value": 2.5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Table 1 (chronic therapy to reduce risk of major thrombotic vascular events)"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food"
+   ]
+  },
+  "source": "2 DOSAGE AND ADMINISTRATION: Take with or without food"
+ },
+ "administration": {
+  "value": {
+   "tags": [
+    "can_chew_or_crush"
+   ]
+  },
+  "source": "2.6 Administration Options; 17 PATIENT COUNSELING INFORMATION: crush and combine with a small amount of applesauce or mix with a small amount of water for NG tube | CHECK: 2026-12-01 review removed capsule/dissolve tags that do not fit a tablet"
+ },
+ "interactions": null,
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "unexpected bleeding or bleeding that lasts a long time",
+      "nose bleeds that happen often",
+      "unusual bleeding from the gums",
+      "red, pink or brown urine",
+      "bright red or black stools",
+      "cough up blood",
+      "vomit blood or vomit that looks like 'coffee grounds'",
+      "heavy menstrual bleeding or vaginal bleeding"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "back pain",
+      "muscle weakness (especially in your legs and feet)",
+      "tingling",
+      "numbness",
+      "loss of control of the bowels or bladder (incontinence)"
+     ],
+     "action": "emergency_help"
+    },
+    {
+     "symptoms": [
+      "signs of rupture of the spleen: left upper belly pain, pain below left rib cage, pain at tip of left shoulder, diffuse abdominal discomfort"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "MEDICATION GUIDE; BOXED WARNING; 17 PATIENT COUNSELING INFORMATION"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "take_when_remembered_skip_if_close",
+   "no_double": true
+  },
+  "source": "2.5 Missed Dose: For patients receiving 2.5 mg twice daily: if a dose is missed, take a single 2.5 mg dose at the next scheduled time and continue regular regimen the following day"
+ },
+ "max_daily": null,
+ "cleanup": [
+  "interactions: removed 4 items outside the vocabulary",
+  "interactions dropped: no items in the vocabulary",
+  "2026-12-01 review: administration tags fixed"
+ ]
+}

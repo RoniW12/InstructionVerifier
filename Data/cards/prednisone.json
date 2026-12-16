@@ -1,0 +1,150 @@
+{
+ "drug": "prednisone",
+ "class": "steroids_respiratory",
+ "status": "draft",
+ "note": "DRAFT from the provided label text. Check every value and source before use.",
+ "label": {
+  "set_id": "0b2c2085-c4da-4441-ae5e-eefe26fd199e",
+  "effective_time": "20261105",
+  "generic_name": "PREDNISONE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 1,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "HOW SUPPLIED: PredniSONE Tablets are available in the following strengths: 1 mg"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "low dose maintenance (typical)",
+   "source": "DOSAGE AND ADMINISTRATION: The initial dosage of PredniSONE tablets may vary from 5 mg to 60 mg per day",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "DOSAGE AND ADMINISTRATION: maintenance dosage determined by decreasing the initial drug dosage to lowest dosage which will maintain an adequate clinical response"
+    }
+   ]
+  },
+  {
+   "name": "moderate dose",
+   "source": "DOSAGE AND ADMINISTRATION: The initial dosage of PredniSONE tablets may vary from 5 mg to 60 mg per day",
+   "strength": {
+    "value": 20,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "DOSAGE AND ADMINISTRATION: dosage individualization and maintenance dosing guidance"
+    }
+   ]
+  },
+  {
+   "name": "high dose (short term) / typical initial for severe disease",
+   "source": "DOSAGE AND ADMINISTRATION: The initial dosage of PredniSONE tablets may vary from 5 mg to 60 mg per day",
+   "strength": {
+    "value": 20,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 3,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "DOSAGE AND ADMINISTRATION: initial dosage maintained or adjusted until a satisfactory response is noted; maintenance determined thereafter"
+    }
+   ]
+  },
+  {
+   "name": "short burst, 50 mg a day",
+   "source": "CHECK: replaced a 200 mg single-tablet draft",
+   "strength": {
+    "value": 50,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 7,
+     "source": "CHECK"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_meals_or_milk"
+   ]
+  },
+  "source": "DOSAGE AND ADMINISTRATION: Gastric irritation may be reduced if taken before, during, or immediately after meals or with food or milk"
+ },
+ "administration": null,
+ "interactions": null,
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "fever",
+      "chills",
+      "other signs of infection"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "swelling of the face or throat",
+      "trouble breathing"
+     ],
+     "action": "emergency_help"
+    }
+   ]
+  },
+  "source": "INFORMATION FOR PATIENTS and WARNINGS: warnings about infection, do not discontinue abruptly, withdrawal syndrome, anaphylactoid reactions, avoid exposure to chickenpox or measles"
+ },
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "administration dropped: bad shape",
+  "interactions: removed 13 items outside the vocabulary",
+  "interactions dropped: no items in the vocabulary",
+  "missed_dose dropped: bad shape",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)",
+  "2026-12-01 review: warning signs rewritten in patient words (removed infant, clinician-only and non-symptom items)"
+ ]
+}

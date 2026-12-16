@@ -1,0 +1,218 @@
+{
+ "drug": "apixaban",
+ "class": "anticoagulants",
+ "status": "draft",
+ "note": "DRAFT from the FDA label text. Check every value and source before use.",
+ "label": {
+  "set_id": "41a133ef-e461-48ad-8221-b735bdd0ec25",
+  "effective_time": "20260924",
+  "generic_name": "APIXABAN"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 2.5,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "atrial fibrillation (most patients)",
+   "source": "2 DOSAGE AND ADMINISTRATION: Reduction of risk of stroke and systemic embolism in nonvalvular atrial fibrillation: The recommended dose is 5 mg orally twice daily. (2.1)",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Recommended Dose: chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "atrial fibrillation (dose reduction criteria)",
+   "source": "2 DOSAGE AND ADMINISTRATION: The recommended dose of ELIQUIS is 2.5 mg twice daily in patients with at least two of the following characteristics: age >=80 years, body weight <=60 kg, serum creatinine >=1.5 mg/dL. (2.1)",
+   "strength": {
+    "value": 2.5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Recommended Dose: chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "treatment of DVT and PE — initial",
+   "source": "2 DOSAGE AND ADMINISTRATION: The recommended dose of ELIQUIS is 10 mg taken orally twice daily for the first 7 days of therapy. (2.1)",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 2,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 7,
+     "source": "2.1 Treatment of DVT and PE"
+    }
+   ]
+  },
+  {
+   "name": "treatment of DVT and PE — maintenance",
+   "source": "2 DOSAGE AND ADMINISTRATION: After 7 days, the recommended dose is 5 mg taken orally twice daily. (2.1)",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Treatment of DVT and PE: maintenance therapy"
+    }
+   ]
+  },
+  {
+   "name": "prophylaxis of DVT following hip replacement",
+   "source": "2 DOSAGE AND ADMINISTRATION: Prophylaxis of Deep Vein Thrombosis Following Hip or Knee Replacement Surgery: The recommended dose of ELIQUIS is 2.5 mg taken orally twice daily. Initial dose 12 to 24 hours after surgery. Hip replacement duration 35 days. Knee replacement duration 12 days. (2.1)",
+   "strength": {
+    "value": 2.5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "days",
+     "n": 35,
+     "source": "2.1 Prophylaxis of Deep Vein Thrombosis Following Hip or Knee Replacement Surgery (hip replacement duration)"
+    },
+    {
+     "kind": "days",
+     "n": 12,
+     "source": "2.1 Prophylaxis of Deep Vein Thrombosis Following Hip or Knee Replacement Surgery (knee replacement duration)"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food"
+   ]
+  },
+  "source": "MEDICATION GUIDE: Take ELIQUIS twice every day with or without food."
+ },
+ "administration": {
+  "value": {
+   "tags": [
+    "can_chew_or_crush"
+   ]
+  },
+  "source": "2.6 Administration Options and MEDICATION GUIDE: tablets may be crushed and suspended in water, 5% dextrose in water, or apple juice, or mixed with applesauce and promptly administered; if difficulty swallowing, talk to your doctor. | CHECK: 2026-12-01 review removed capsule/dissolve tags that do not fit a tablet"
+ },
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "nsaids_or_aspirin",
+     "rule": "tell_doctor"
+    },
+    {
+     "agent": "blood_thinners",
+     "rule": "tell_doctor"
+    }
+   ]
+  },
+  "source": "MEDICATION GUIDE and 7 DRUG INTERACTIONS: Concomitant use of antiplatelet agents, fibrinolytics, heparin, aspirin, and chronic NSAID use increases the risk of bleeding; 7.1 and 7.2 describe effects of combined P-gp and strong CYP3A4 inhibitors/inducers."
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "unexpected bleeding or bleeding that lasts a long time (eg, unusual bleeding from the gums, frequent nosebleeds, heavy menstrual or vaginal bleeding)",
+      "red, pink, or brown urine",
+      "red or black stools (looks like tar)",
+      "coughing up blood or blood clots",
+      "vomiting blood or vomit that looks like coffee grounds",
+      "unexpected pain, swelling, or joint pain",
+      "headaches, feeling dizzy or weak"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "tingling, numbness, or muscle weakness, especially in the legs and feet"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "signs of serious allergic reaction"
+     ],
+     "action": "call_doctor_now"
+    }
+   ]
+  },
+  "source": "MEDICATION GUIDE: signs and symptoms of bleeding; spinal/epidural hematoma warnings in BOXED WARNING and MEDICATION GUIDE"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "take_when_remembered_skip_if_close",
+   "no_double": true
+  },
+  "source": "2.2 Missed Dose and MEDICATION GUIDE: If a dose is missed, take it as soon as you remember. Do not take more than one dose at the same time to make up for a missed dose."
+ },
+ "max_daily": null,
+ "cleanup": [
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)",
+  "2026-12-01 review: warning signs rewritten in patient words (removed infant, clinician-only and non-symptom items)",
+  "2026-12-01 review: administration tags fixed"
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "drug": "levetiracetam",
+ "class": "mental_health_neuro",
+ "status": "draft",
+ "note": "DRAFT from the FDA label text. Check every value and source before use.",
+ "label": {
+  "set_id": "100d7618-b8e6-43f5-a4e2-6fd728de9d3f",
+  "effective_time": "20260911",
+  "generic_name": "LEVETIRACETAM"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 500,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 750,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  },
+  {
+   "strength": {
+    "value": 1000,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS AND STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "initiation adult typical dose",
+   "source": "2.2 Adults 16 Years of Age and Older: initiate 1000 mg/day as 500 mg twice daily",
+   "strength": {
+    "value": 500,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 chronic therapy and treatment titration"
+    }
+   ]
+  },
+  {
+   "name": "higher maintenance adult dose (common maintenance/max single dose)",
+   "source": "2.2 Increase by 500 mg twice daily every 2 weeks to a maximum recommended daily dose of 3000 mg (i.e., 1500 mg twice daily)",
+   "strength": {
+    "value": 750,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 2,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 maximum recommended daily dose"
+    }
+   ]
+  },
+  {
+   "name": "alternate common adult total daily 2000 mg",
+   "source": "2.2 dosing increments described; example intermediate doses implied by titration (1000 mg/day increments)",
+   "strength": {
+    "value": 500,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 2,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 2
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.2 titration scheme (intermediate dosing to up to 3000 mg/day)"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food"
+   ]
+  },
+  "source": "2.1 Important Administration Instructions; Medication Guide: Take levetiracetam with or without food"
+ },
+ "administration": {
+  "value": {
+   "tags": [
+    "swallow_whole",
+    "do_not_chew_or_crush"
+   ]
+  },
+  "source": "2.1 Important Administration Instructions; Medication Guide: Swallow the tablets whole. Do not chew or crush tablets"
+ },
+ "interactions": {
+  "value": {
+   "items": [
+    {
+     "agent": "blood_thinners",
+     "rule": "ok"
+    }
+   ]
+  },
+  "source": "DRUG INTERACTIONS: pharmacokinetic studies assessed warfarin and other agents; levetiracetam did not influence/or was not influenced (Drug Interactions)"
+ },
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "thoughts about suicide or dying",
+      "attempts to commit suicide",
+      "new or worse depression",
+      "new or worse anxiety",
+      "feeling agitated or restless",
+      "panic attacks",
+      "trouble sleeping (insomnia)",
+      "new or worse irritability",
+      "acting aggressive, being angry, or violent",
+      "acting on dangerous impulses",
+      "extreme increase in activity and talking (mania)",
+      "other unusual changes in behavior or mood"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "extreme sleepiness",
+      "tiredness",
+      "weakness",
+      "dizziness",
+      "somnolence"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "skin rash",
+      "swelling of the face",
+      "swelling of the lips",
+      "swelling of the eyes",
+      "trouble swallowing or breathing",
+      "hives",
+      "dark urine",
+      "fever"
+     ],
+     "action": "stop_and_call_doctor_now"
+    }
+   ]
+  },
+  "source": "Medication Guide; PATIENT COUNSELING INFORMATION; WARNINGS AND PRECAUTIONS"
+ },
+ "missed_dose": null,
+ "max_daily": null,
+ "cleanup": [
+  "missed_dose dropped: bad shape",
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: regimens corrected (doses/strengths that don't exist or exceed label limits)"
+ ]
+}

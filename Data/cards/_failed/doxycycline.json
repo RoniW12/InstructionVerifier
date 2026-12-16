@@ -1,0 +1,216 @@
+{
+ "card": {
+  "drug": "doxycycline",
+  "class": "antibiotics",
+  "status": "draft",
+  "note": "DRAFT from the included label text. Check every value and source before use.",
+  "label": {
+   "set_id": "051654c7-8ba6-44f2-842c-72f515e9b32d",
+   "effective_time": "20260915",
+   "generic_name": "DOXYCYCLINE HYCLATE"
+  },
+  "products": [
+   {
+    "strength": {
+     "value": 100,
+     "unit": "mg"
+    },
+    "form": "tablet",
+    "source": "HOW SUPPLIED: Doxycycline hyclate tablets, USP equivalent to 100 mg of doxycycline"
+   }
+  ],
+  "regimens": [
+   {
+    "name": "usual adult maintenance",
+    "source": "DOSAGE AND ADMINISTRATION: usual dose 100 mg/day after first day",
+    "strength": {
+     "value": 100,
+     "unit": "mg"
+    },
+    "dose_amount": {
+     "count": 1,
+     "form": "tablet"
+    },
+    "frequency": {
+     "per_day": 1
+    },
+    "durations": [
+     {
+      "kind": "ongoing",
+      "source": "DOSAGE AND ADMINISTRATION: therapeutic antibacterial serum activity will usually persist for 24 hours following recommended dosage"
+     }
+    ]
+   },
+   {
+    "name": "severe infections (adult)",
+    "source": "DOSAGE AND ADMINISTRATION: 100 mg every 12 hours recommended for more severe infections",
+    "strength": {
+     "value": 100,
+     "unit": "mg"
+    },
+    "dose_amount": {
+     "count": 1,
+     "form": "tablet"
+    },
+    "frequency": {
+     "per_day": 2
+    },
+    "durations": [
+     {
+      "kind": "days",
+      "n": 10,
+      "source": "DOSAGE AND ADMINISTRATION: When used in streptococcal infections, therapy should be continued for 10 days"
+     }
+    ]
+   },
+   {
+    "name": "uncomplicated gonococcal infections (adult)",
+    "source": "DOSAGE AND ADMINISTRATION: 100 mg by mouth twice a day for 7 days",
+    "strength": {
+     "value": 100,
+     "unit": "mg"
+    },
+    "dose_amount": {
+     "count": 1,
+     "form": "tablet"
+    },
+    "frequency": {
+     "per_day": 2
+    },
+    "durations": [
+     {
+      "kind": "days",
+      "n": 7,
+      "source": "DOSAGE AND ADMINISTRATION: Uncomplicated gonococcal infections in adults: 100 mg, by mouth, twice a day for 7 days"
+     }
+    ]
+   },
+   {
+    "name": "malaria prophylaxis (adult)",
+    "source": "DOSAGE AND ADMINISTRATION: For prophylaxis of malaria: adults 100 mg daily; begin 1 to 2 days before travel; continue daily during travel and for 4 weeks after leaving",
+    "strength": {
+     "value": 100,
+     "unit": "mg"
+    },
+    "dose_amount": {
+     "count": 1,
+     "form": "tablet"
+    },
+    "frequency": {
+     "per_day": 1
+    },
+    "durations": [
+     {
+      "kind": "weeks",
+      "n": 4,
+      "source": "DOSAGE AND ADMINISTRATION: prophylaxis should be continued for 4 weeks after the traveler leaves the malarious area"
+     },
+     {
+      "kind": "months",
+      "n": 4,
+      "source": "Information for Patients: doxycycline prophylaxis should not exceed 4 months"
+     }
+    ]
+   },
+   {
+    "name": "inhalational anthrax (post-exposure) adult",
+    "source": "DOSAGE AND ADMINISTRATION: ADULTS: 100 mg by mouth twice a day for 60 days",
+    "strength": {
+     "value": 100,
+     "unit": "mg"
+    },
+    "dose_amount": {
+     "count": 1,
+     "form": "tablet"
+    },
+    "frequency": {
+     "per_day": 2
+    },
+    "durations": [
+     {
+      "kind": "days",
+      "n": 60,
+      "source": "DOSAGE AND ADMINISTRATION: inhalational anthrax (post-exposure) ADULTS: 100 mg ... twice a day for 60 days"
+     }
+    ]
+   }
+  ],
+  "food_timing": {
+   "value": {
+    "tags": [
+     "with_or_without_food"
+    ]
+   },
+   "source": "DOSAGE AND ADMINISTRATION; Information for Patients: absorption of doxycycline is not markedly influenced by simultaneous ingestion of food or milk; if gastric irritation occurs, it is recommended doxycycline be given with food or milk"
+  },
+  "administration": {
+   "value": {
+    "tags": [
+     "full_glass_of_water"
+    ]
+   },
+   "source": "DOSAGE AND ADMINISTRATION; Information for Patients: administration of adequate amounts of fluid along with capsule and tablet forms is recommended; drink fluids liberally to reduce risk of esophageal irritation and ulceration"
+  },
+  "interactions": {
+   "value": {
+    "items": [
+     {
+      "agent": "antacids",
+      "rule": "avoid"
+     },
+     {
+      "agent": "dairy",
+      "rule": "tell_doctor"
+     },
+     {
+      "agent": "blood_thinners",
+      "rule": "tell_doctor"
+     }
+    ]
+   },
+   "source": "DRUG INTERACTIONS: Absorption of tetracyclines is impaired by antacids containing aluminum, calcium, or magnesium, and iron-containing preparations; absorption reduced by bismuth subsalicylate; absorption reduced by foods containing calcium (Information for Patients). Because tetracyclines depress plasma prothrombin activity, patients on anticoagulant therapy may require downward adjustment"
+  },
+  "warning_signs": {
+   "value": {
+    "groups": [
+     {
+      "symptoms": [
+       "skin eruption or increased sensitivity to sunlight (phototoxicity)"
+      ],
+      "action": "stop_and_call_doctor_now"
+     },
+     {
+      "symptoms": [
+       "watery or bloody diarrhea, stomach cramps, fever"
+      ],
+      "action": "call_doctor_now"
+     },
+     {
+      "symptoms": [
+       "blistering, peeling, or severe skin reaction"
+      ],
+      "action": "stop_and_call_doctor_now"
+     },
+     {
+      "symptoms": [
+       "headache, blurred vision, vision loss, double vision"
+      ],
+      "action": "call_doctor_now"
+     },
+     {
+      "symptoms": [
+       "permanent tooth discoloration in infants and young children"
+      ],
+      "action": "call_doctor_now"
+     }
+    ]
+   },
+   "source": "WARNINGS and Information for Patients: phototoxicity; Clostridium difficile associated diarrhea (CDAD); severe skin reactions (Stevens-Johnson syndrome, toxic epidermal necrolysis, DRESS); intracranial hypertension; tooth discoloration in pregnancy/infancy/children"
+  },
+  "missed_dose": null,
+  "max_daily": null
+ },
+ "errors": [
+  "sampler/operators fail: KeyError: 'months'"
+ ]
+}

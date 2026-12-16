@@ -1,0 +1,155 @@
+{
+ "drug": "amlodipine",
+ "class": "cardiovascular",
+ "status": "draft",
+ "note": "DRAFT from the provided label text. Check every value and source before use.",
+ "label": {
+  "set_id": "204f27e9-5041-4677-b313-866ca69abad9",
+  "effective_time": "20261009",
+  "generic_name": "AMLODIPINE BESYLATE"
+ },
+ "products": [
+  {
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "form": "tablet",
+   "source": "3 DOSAGE FORMS & STRENGTHS"
+  }
+ ],
+ "regimens": [
+  {
+   "name": "usual initial antihypertensive dose",
+   "source": "2 DOSAGE & ADMINISTRATION; 2.1 Adults: usual initial dose 5 mg once daily",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "maximum adult dose",
+   "source": "2 DOSAGE & ADMINISTRATION: maximum dose 10 mg once daily",
+   "strength": {
+    "value": 10,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "small, fragile, elderly, or hepatic impairment starting dose",
+   "source": "2 DOSAGE & ADMINISTRATION; 2.1 Adults: may be started on 2.5 mg once daily",
+   "strength": {
+    "value": 2.5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "chronic therapy"
+    }
+   ]
+  },
+  {
+   "name": "angina dose range",
+   "source": "2 DOSAGE & ADMINISTRATION: recommended dose for angina 5 to 10 mg",
+   "strength": {
+    "value": 5,
+    "unit": "mg"
+   },
+   "dose_amount": {
+    "count": 1,
+    "form": "tablet"
+   },
+   "frequency": {
+    "per_day": 1
+   },
+   "durations": [
+    {
+     "kind": "ongoing",
+     "source": "2.1 Adults: angina recommended dose range 5 to 10 mg"
+    }
+   ]
+  }
+ ],
+ "food_timing": {
+  "value": {
+   "tags": [
+    "with_or_without_food"
+   ]
+  },
+  "source": "PATIENT PACKAGE INSERT: Take amlodipine besylate tablets, USP once a day, with or without food; may take at the same time every day (with breakfast or dinner, or at bedtime)."
+ },
+ "administration": null,
+ "interactions": null,
+ "warning_signs": {
+  "value": {
+   "groups": [
+    {
+     "symptoms": [
+      "lightheadedness",
+      "fainting",
+      "symptoms of low blood pressure"
+     ],
+     "action": "call_doctor_now"
+    },
+    {
+     "symptoms": [
+      "worsening chest pain",
+      "new or worsening angina",
+      "symptoms of heart attack"
+     ],
+     "action": "call_doctor_or_911"
+    }
+   ]
+  },
+  "source": "5 WARNINGS AND PRECAUTIONS; PATIENT PACKAGE INSERT (worsening angina/heart attack guidance; hypotension; hepatic impairment guidance)"
+ },
+ "missed_dose": {
+  "value": {
+   "tag": "take_when_remembered_skip_if_close",
+   "no_double": true
+  },
+  "source": "PATIENT PACKAGE INSERT: If you miss a dose, take it as soon as you remember. Do not take if it has been more than 12 hours since you missed your last dose. Wait and take the next dose at your regular time."
+ },
+ "max_daily": null,
+ "cleanup": [
+  "administration dropped: bad shape",
+  "interactions: removed 4 items outside the vocabulary",
+  "interactions dropped: no items in the vocabulary",
+  "max_daily dropped: bad shape",
+  "2026-12-01 review: warning signs rewritten in patient words (removed infant, clinician-only and non-symptom items)"
+ ]
+}

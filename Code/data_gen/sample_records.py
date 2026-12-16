@@ -71,7 +71,12 @@ def main():
     drugs = [d for d in load_drugs() if d.get("pilot")] if args.pilot else load_drugs()
     n = cfg["pilot"]["records_per_drug"] if args.pilot else cfg["records_per_drug"]
     out = []
+    missing = [d["key"] for d in drugs if not (DATA / "cards" / f"{d['key']}.json").exists()]
+    if missing:
+        print(f"no card, skipped: {', '.join(missing)}")
     for d in drugs:
+        if d["key"] in missing:
+            continue
         card = load_card(d["key"])
         for i in range(n):
             out.append(sample_record(card, d, i, cfg, rng))

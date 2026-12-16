@@ -7,3 +7,5 @@ Data/**/logs/
 .venv/
 .pytest_cache/
 .idea/
+Data/**/run-*.log
+Results/models/

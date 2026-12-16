@@ -38,10 +38,12 @@ models:
     temperature: null       # GPT-5 models only accept the default temperature
     reasoning_effort: low   # keeps cost down; minimal | low | medium | high
   verifier:                 # local Qwen on your PC, a different family from the generator
-    base_url: http://localhost:8080/v1   # llama.cpp llama-server; Ollama: http://localhost:11434/v1, LM Studio: http://localhost:1234/v1
-    model: qwen-local       # llama.cpp ignores it; for Ollama / LM Studio use the exact model name
+    base_url: http://localhost:11434/v1  # Ollama (llama.cpp: :8080/v1, LM Studio: :1234/v1)
+    model: qwen3.8-verifier # qwen3.8:27b (official Q4_K_M) with num_ctx 12288, made by: ollama create (see README); ~1 min per check
     api_key_env: VERIFIER_API_KEY        # any string for a local server
     temperature: 0.0
+    prompt_suffix: ""                    # thinking ON (better accuracy); " /no_think" turns it off
+    max_tokens: 8000                     # room for the reasoning; still caps runaway generations
     # Override without editing this file: VERIFIER_BASE_URL and VERIFIER_MODEL in .env
   # The B1/B2 judge is configured later, in the baseline code. It must be a third family.
 
