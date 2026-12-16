@@ -8,3 +8,4 @@ Data/**/logs/
 .pytest_cache/
 .idea/
 Data/**/run-*.log
+Results/models/

@@ -3,5 +3,11 @@ pyyaml>=6
 requests>=2.31
 pandas>=2.0
 pytest>=8
+matplotlib>=3.8      # figures (teachback.report)
+openpyxl>=3.1        # human set sheets
 # optional: better near-duplicate removal
 # sentence-transformers>=3
+# E2 / E3 (install when you run them):
+# torch>=2.4
+# transformers>=4.48
+# accelerate>=1.0

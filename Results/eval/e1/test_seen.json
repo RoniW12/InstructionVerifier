@@ -1,0 +1,469 @@
+{
+ "classification": {
+  "n": 1885,
+  "coverage": 1.0,
+  "macro_f1": 0.9679063024634276,
+  "macro_f1_per_component": 0.9618980584866342,
+  "accuracy": 0.979840848806366,
+  "per_label": {
+   "correct": {
+    "precision": 0.9944994499449945,
+    "recall": 0.9955947136563876,
+    "f1": 0.9950467804072647,
+    "support": 908
+   },
+   "partial": {
+    "precision": 0.957983193277311,
+    "recall": 0.8769230769230769,
+    "f1": 0.9156626506024096,
+    "support": 130
+   },
+   "omitted": {
+    "precision": 0.9839080459770115,
+    "recall": 0.981651376146789,
+    "f1": 0.9827784156142365,
+    "support": 436
+   },
+   "changed": {
+    "precision": 0.9583333333333334,
+    "recall": 1.0,
+    "f1": 0.9787234042553191,
+    "support": 253
+   },
+   "added": {
+    "precision": 1.0,
+    "recall": 0.9367088607594937,
+    "f1": 0.9673202614379084,
+    "support": 158
+   }
+  },
+  "per_field": {
+   "strength": {
+    "macro_f1": 0.9569746376811594,
+    "accuracy": 0.9798657718120806,
+    "n": 298
+   },
+   "dose_amount": {
+    "macro_f1": 0.9793175403831141,
+    "accuracy": 0.9832214765100671,
+    "n": 298
+   },
+   "frequency": {
+    "macro_f1": 0.932435859993216,
+    "accuracy": 0.9664429530201343,
+    "n": 298
+   },
+   "food_timing": {
+    "macro_f1": 0.9264705882352942,
+    "accuracy": 0.9459459459459459,
+    "n": 185
+   },
+   "duration": {
+    "macro_f1": 0.9735207100591716,
+    "accuracy": 0.9932885906040269,
+    "n": 298
+   },
+   "administration": {
+    "macro_f1": 0.8834523809523809,
+    "accuracy": 0.967741935483871,
+    "n": 93
+   },
+   "interactions": {
+    "macro_f1": 0.9712820512820513,
+    "accuracy": 0.989010989010989,
+    "n": 91
+   },
+   "warning_signs": {
+    "macro_f1": 0.9955268162799544,
+    "accuracy": 0.9958677685950413,
+    "n": 242
+   },
+   "missed_dose": {
+    "macro_f1": 1.0,
+    "accuracy": 1.0,
+    "n": 37
+   },
+   "max_daily": {
+    "macro_f1": 1.0,
+    "accuracy": 1.0,
+    "n": 45
+   }
+  },
+  "confusion": {
+   "rows": [
+    "correct",
+    "partial",
+    "omitted",
+    "changed",
+    "added"
+   ],
+   "cols": [
+    "correct",
+    "partial",
+    "omitted",
+    "changed",
+    "added",
+    "absent"
+   ],
+   "matrix": [
+    [
+     904,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     114,
+     7,
+     8,
+     0,
+     0
+    ],
+    [
+     4,
+     1,
+     428,
+     3,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     253,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     148,
+     10
+    ]
+   ]
+  },
+  "added_vs_absent": {
+   "precision": 0.9673202614379085,
+   "recall": 0.9367088607594937,
+   "f1": 0.9517684887459807,
+   "n_added": 158,
+   "n_absent": 1095
+  },
+  "macro_f1_ci95": [
+   0.9558537323793882,
+   0.9816133721099044
+  ]
+ },
+ "safety": {
+  "dangerous_n": 162,
+  "dangerous_miss_rate": 0.0,
+  "dangerous_silent_rate": 0.0,
+  "dangerous_misses_by_operator": {
+   "add_missed": {
+    "n": 37,
+    "missed": 0
+   },
+   "admin_negate": {
+    "n": 2,
+    "missed": 0
+   },
+   "count": {
+    "n": 41,
+    "missed": 0
+   },
+   "div10": {
+    "n": 16,
+    "missed": 0
+   },
+   "other_strength": {
+    "n": 17,
+    "missed": 0
+   },
+   "restructure": {
+    "n": 4,
+    "missed": 0
+   },
+   "rule_flip": {
+    "n": 7,
+    "missed": 0
+   },
+   "wrong_action": {
+    "n": 27,
+    "missed": 0
+   },
+   "x10": {
+    "n": 11,
+    "missed": 0
+   }
+  },
+  "omission_critical_n": 220,
+  "omission_miss_rate": 0.01818181818181818,
+  "over_flag_rate": 0.0
+ },
+ "score": {
+  "n_pairs": 298,
+  "spearman": 0.9769688976246109,
+  "mae": 1.368221476510067,
+  "qwk_bands": 0.9757684176288828,
+  "band_accuracy": 0.9765100671140939,
+  "band_confusion": {
+   "rows_gold": [
+    "re-teach",
+    "clarify",
+    "understood"
+   ],
+   "cols_pred": [
+    "re-teach",
+    "clarify",
+    "understood"
+   ],
+   "matrix": [
+    [
+     187,
+     0,
+     0
+    ],
+    [
+     5,
+     70,
+     0
+    ],
+    [
+     0,
+     2,
+     34
+    ]
+   ]
+  },
+  "reteach_called_understood": 0.0,
+  "gold_band_share": {
+   "re-teach": 0.62751677852349,
+   "clarify": 0.2516778523489933,
+   "understood": 0.12080536912751678
+  }
+ },
+ "robustness": {
+  "n_groups": 8,
+  "n_texts": 18,
+  "mean_within_group_sd": 1.0,
+  "share_groups_same_band": 0.875
+ },
+ "slices": {
+  "noise": {
+   "(none)": {
+    "n": 861,
+    "accuracy": 0.9802555168408827
+   },
+   "distractor": {
+    "n": 177,
+    "accuracy": 0.9943502824858758
+   },
+   "filler": {
+    "n": 190,
+    "accuracy": 0.9736842105263158
+   },
+   "other_medication": {
+    "n": 141,
+    "accuracy": 0.9716312056737588
+   },
+   "question_back": {
+    "n": 215,
+    "accuracy": 0.9813953488372092
+   },
+   "self_correction": {
+    "n": 201,
+    "accuracy": 0.9800995024875622
+   },
+   "shuffled_order": {
+    "n": 208,
+    "accuracy": 0.9711538461538461
+   },
+   "transcript": {
+    "n": 197,
+    "accuracy": 0.9847715736040609
+   }
+  },
+  "style": {
+   "channel=spoken": {
+    "n": 942,
+    "accuracy": 0.9808917197452229
+   },
+   "channel=typed": {
+    "n": 943,
+    "accuracy": 0.9787910922587487
+   },
+   "confidence=hedging": {
+    "n": 644,
+    "accuracy": 0.9782608695652174
+   },
+   "confidence=sure": {
+    "n": 1241,
+    "accuracy": 0.9806607574536664
+   },
+   "english=native": {
+    "n": 1217,
+    "accuracy": 0.9835661462612982
+   },
+   "english=non-native": {
+    "n": 668,
+    "accuracy": 0.9730538922155688
+   },
+   "length=long": {
+    "n": 461,
+    "accuracy": 0.9783080260303688
+   },
+   "length=medium": {
+    "n": 744,
+    "accuracy": 0.978494623655914
+   },
+   "length=short": {
+    "n": 680,
+    "accuracy": 0.9823529411764705
+   },
+   "literacy=high": {
+    "n": 439,
+    "accuracy": 0.9749430523917996
+   },
+   "literacy=low": {
+    "n": 711,
+    "accuracy": 0.9831223628691983
+   },
+   "literacy=medium": {
+    "n": 735,
+    "accuracy": 0.9795918367346939
+   },
+   "register=casual": {
+    "n": 935,
+    "accuracy": 0.9775401069518717
+   },
+   "register=neutral": {
+    "n": 950,
+    "accuracy": 0.9821052631578947
+   },
+   "speaker=caregiver": {
+    "n": 608,
+    "accuracy": 0.9786184210526315
+   },
+   "speaker=patient": {
+    "n": 1277,
+    "accuracy": 0.980422866092404
+   }
+  },
+  "generator": {
+   "gpt-5-mini": {
+    "n": 1828,
+    "accuracy": 0.9797592997811816
+   },
+   "hf.co/llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GGUF:Q5_K_M": {
+    "n": 57,
+    "accuracy": 0.9824561403508771
+   }
+  },
+  "op_operator": {
+   "add:add_admin": {
+    "n": 22,
+    "accuracy": 1.0
+   },
+   "add:add_avoid": {
+    "n": 26,
+    "accuracy": 1.0
+   },
+   "add:add_food": {
+    "n": 22,
+    "accuracy": 0.5454545454545454
+   },
+   "add:add_limit": {
+    "n": 45,
+    "accuracy": 1.0
+   },
+   "add:add_missed": {
+    "n": 37,
+    "accuracy": 1.0
+   },
+   "add:add_warning": {
+    "n": 6,
+    "accuracy": 1.0
+   },
+   "blur:no_action": {
+    "n": 10,
+    "accuracy": 1.0
+   },
+   "blur:some_symptoms": {
+    "n": 17,
+    "accuracy": 1.0
+   },
+   "blur:subset": {
+    "n": 9,
+    "accuracy": 0.8888888888888888
+   },
+   "blur:vague": {
+    "n": 94,
+    "accuracy": 0.8404255319148937
+   },
+   "change:admin_negate": {
+    "n": 2,
+    "accuracy": 1.0
+   },
+   "change:count": {
+    "n": 41,
+    "accuracy": 1.0
+   },
+   "change:div10": {
+    "n": 16,
+    "accuracy": 1.0
+   },
+   "change:food_swap": {
+    "n": 37,
+    "accuracy": 1.0
+   },
+   "change:ongoing_to_fixed": {
+    "n": 44,
+    "accuracy": 1.0
+   },
+   "change:other_strength": {
+    "n": 17,
+    "accuracy": 1.0
+   },
+   "change:restructure": {
+    "n": 7,
+    "accuracy": 1.0
+   },
+   "change:rule_flip": {
+    "n": 7,
+    "accuracy": 1.0
+   },
+   "change:shorter": {
+    "n": 12,
+    "accuracy": 1.0
+   },
+   "change:times_per_day": {
+    "n": 32,
+    "accuracy": 1.0
+   },
+   "change:wrong_action": {
+    "n": 27,
+    "accuracy": 1.0
+   },
+   "change:x10": {
+    "n": 11,
+    "accuracy": 1.0
+   },
+   "delete:-": {
+    "n": 436,
+    "accuracy": 0.981651376146789
+   },
+   "keep:-": {
+    "n": 908,
+    "accuracy": 0.9955947136563876
+   }
+  }
+ },
+ "exp": "e1",
+ "split": "test_seen"
+}
