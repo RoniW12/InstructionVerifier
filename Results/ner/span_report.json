@@ -1,0 +1,98 @@
+{
+ "texts": 2825,
+ "complete_texts": 2699,
+ "stated_fields": 14924,
+ "found_fields": 14787,
+ "found_by_field": {
+  "strength": {
+   "stated": 2226,
+   "found": 2213,
+   "rate": 0.9942
+  },
+  "dose_amount": {
+   "stated": 2198,
+   "found": 2165,
+   "rate": 0.985
+  },
+  "frequency": {
+   "stated": 2157,
+   "found": 2144,
+   "rate": 0.994
+  },
+  "food_timing": {
+   "stated": 1330,
+   "found": 1316,
+   "rate": 0.9895
+  },
+  "duration": {
+   "stated": 2165,
+   "found": 2146,
+   "rate": 0.9912
+  },
+  "administration": {
+   "stated": 799,
+   "found": 792,
+   "rate": 0.9912
+  },
+  "interactions": {
+   "stated": 1032,
+   "found": 1016,
+   "rate": 0.9845
+  },
+  "warning_signs": {
+   "stated": 1663,
+   "found": 1660,
+   "rate": 0.9982
+  },
+  "missed_dose": {
+   "stated": 876,
+   "found": 872,
+   "rate": 0.9954
+  },
+  "max_daily": {
+   "stated": 478,
+   "found": 463,
+   "rate": 0.9686
+  }
+ },
+ "found_by_op": {
+  "keep": {
+   "stated": 9187,
+   "found": 9099,
+   "rate": 0.9904
+  },
+  "blur": {
+   "stated": 1551,
+   "found": 1540,
+   "rate": 0.9929
+  },
+  "change": {
+   "stated": 2777,
+   "found": 2756,
+   "rate": 0.9924
+  },
+  "add": {
+   "stated": 1409,
+   "found": 1392,
+   "rate": 0.9879
+  }
+ },
+ "splits": {
+  "train": {
+   "texts": 1332,
+   "complete": 1278
+  },
+  "val": {
+   "texts": 442,
+   "complete": 417
+  },
+  "test_seen": {
+   "texts": 298,
+   "complete": 289
+  },
+  "test_heldout": {
+   "texts": 753,
+   "complete": 715
+  }
+ }
+}

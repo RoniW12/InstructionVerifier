@@ -226,3 +226,14 @@ result becomes a fourth test set (`--rows-dir Data/human/rows --splits human`).
 
 E1 needs a Gemini key; E2/E3 need the Hugging Face models (and a GPU for E3). The code paths were tested with a
 mock judge and with a tiny local model (E2 scoring, E3 training with early stopping and checkpoint reload).
+
+## NER experiment (branch `NER-experiment`)
+
+Instead of classifying (doctor value, patient text) pairs, tag the words that state each field in the patient text, then
+compare the tagged value with the doctor's record by rule. The tagger never sees the doctor's value.
+
+`python -m ner.make_spans` (from `Code/`, no API calls) writes the training tags: `Data/ner/<split>.jsonl` with
+`entities` (field, part, start, end, text), `missed` and `complete`. Tags are weak labels: rules look for the value the
+text is known to state, and a field that is not found goes to `missed`. Train on `complete` texts only.
+`Results/ner/span_report.json` has the find rate per field; `Results/ner/review_sample.md` is a 100-text sheet to check by hand.
+The find rate is not accuracy: whether the tags sit on the right words is only known after the hand check.
